@@ -30,7 +30,7 @@ Rules for the whole series:
 | 2 | [Inbox Action Summariser](project-02-inbox-action-summariser/) | Turning message threads into decisions, owners, and deadlines; extraction evaluation; privacy boundaries | Built |
 | 3 | [PDF Question Answering with Citations](project-03-pdf-qa-citations/) | PDF text extraction, chunking, retrieval, cited answers, refusal when the document does not say | Built |
 | 4 | [Research Agent](project-04-research-agent/) | Planning, tool choice, source grading, step budgets, and a trace you can audit | Built |
-| 5 | Voice Command Assistant | Speech in, intent routing, spoken replies, latency and failure handling | Planned |
+| 5 | [Voice Command Assistant](project-05-voice-command-assistant/) | WAV/VAD/audio features, command-tone classification, transcript intent routing, confirmation gates, dialogue state — no speech recogniser, stated plainly | Built |
 | 6 | Gesture Classifier | Collecting your own labelled examples, training a small classifier, confusion-matrix honesty | Planned |
 | 7 | Zero-Code App Builder | Generating a working app from a plain-language spec, then testing what was generated | Planned |
 
@@ -100,6 +100,33 @@ research tasks and 18 labelled claims:
   false positive flags different quantities in the same unit; and
   the board minutes that resolve the capacity conflict never reach
   the top-3 evidence, so the report flags 2.4 vs 3.1 MW unresolved.
+
+## Project 5 results (measured, not claimed)
+
+No speech-recognition model — the audio side (WAV, VAD, features,
+synthetic command-tone classification) and the language side
+(transcript intent/slots, confirmation gate, dialogue state) are
+built and measured separately, with the recogniser as the stated
+missing middle. 45 synthetic burst clips, 10 silence clips, 6
+unknown sounds, 30 labelled transcripts, 5 dialogue scenarios:
+
+- VAD detection **0.8889** (all 5 deliberately quiet bursts missed),
+  mean segment IoU **0.9577**, silence false positives **0/10**.
+- Command-tone classification **40/40** and unknown-sound rejection
+  **6/6** — ceilings on synthetic steady pitches, not speech.
+- Transcript intent **30/30**, but status **0.9333** and slots
+  **0.9167**: "kill the lights" (idiom) and "at five" (word clock
+  time) are the documented failures intent accuracy would hide.
+- Dialogue scenarios **5/5**: risky actions wait for confirmation,
+  missing slots complete by follow-up, ambiguity clarifies.
+
+## Run Project 5
+
+```bash
+cd project-05-voice-command-assistant
+python3 code/voice_command_assistant.py
+python3 -m unittest discover -s code -v
+```
 
 ## Run Project 4
 

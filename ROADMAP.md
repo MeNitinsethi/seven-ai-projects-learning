@@ -45,6 +45,6 @@ to generation — each project reuses a skill from an earlier one:
 | 2 | Inbox Action Summariser | Built |
 | 3 | PDF Question Answering with Citations | Built |
 | 4 | Research Agent | Built |
-| 5 | Voice Command Assistant | Planned |
+| 5 | Voice Command Assistant | Built |
 | 6 | Gesture Classifier | Planned |
 | 7 | Zero-Code App Builder | Planned |
