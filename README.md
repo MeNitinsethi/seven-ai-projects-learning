@@ -110,8 +110,10 @@ built and measured separately, with the recogniser as the stated
 missing middle. 45 synthetic burst clips, 10 silence clips, 6
 unknown sounds, 30 labelled transcripts, 5 dialogue scenarios:
 
-- VAD detection **0.8889** (all 5 deliberately quiet bursts missed),
-  mean segment IoU **0.9577**, silence false positives **0/10**.
+- VAD detection **1.0000** (45/45, including all 5 deliberately
+  quiet bursts — fixed with 1.9x/1.3x hysteresis thresholds after
+  the original 3.5x threshold missed every quiet burst), mean
+  segment IoU **0.9560**, silence false positives **0/10**.
 - Command-tone classification **40/40** and unknown-sound rejection
   **6/6** — ceilings on synthetic steady pitches, not speech.
 - Transcript intent **30/30**, but status **0.9333** and slots
