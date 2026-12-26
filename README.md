@@ -138,12 +138,21 @@ stronger noise/rotation than training, 150 unknown-pose samples:
   genuine gestures also rejected as unknown. Temporal smoothing
   recovers the stream (stable-frame 0.8333 → 1.0000) at a 5-frame
   transition delay.
-- The failures are the lesson: a mirrored (left) hand scores
-  **0.4500** because normalisation does not remove handedness, one
-  occluded fingertip drops kNN to **0.6444**, and the first
-  gate-tuning objective was unsatisfiable and failed open,
-  accepting half the unknown poses until it was replaced with a
-  balanced objective tuned on validation.
+- The failures were the lesson, then got fixed at the interface:
+  a mirrored (left) hand originally scored **0.4500** and one
+  occluded fingertip dropped kNN to **0.6444**. Handedness
+  canonicalisation in normalisation (knuckle-row order, mirror
+  left hands into the canonical frame) took mirrored accuracy to
+  **0.9889** with detection at 1.0000; geometric fingertip repair
+  (implausible tip detected, imputed by extrapolating joint curl)
+  took occluded accuracy to **0.9833**. Main kNN accuracy
+  (0.9767), unknown rejection (0.9933) and system known-correct
+  rate (0.8133) are unchanged; MLP and heavy-noise each lost one
+  sample. Fingertip-dropout augmentation was measured and removed
+  — it did not help once repair existed. The first gate-tuning
+  objective was also unsatisfiable and failed open, accepting
+  half the unknown poses until it was replaced with a balanced
+  objective tuned on validation.
 
 ## Run Project 6
 
