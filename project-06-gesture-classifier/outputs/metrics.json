@@ -2,7 +2,7 @@
   "test_size": 300,
   "knn_accuracy": 0.9767,
   "centroid_accuracy": 0.9733,
-  "mlp_accuracy": 0.96,
+  "mlp_accuracy": 0.9567,
   "knn_confusion_matrix": {
     "fist": {
       "fist": 47,
@@ -64,9 +64,12 @@
     "max_knn_distance": 7.5,
     "min_mlp_probability": 0.9
   },
-  "heavy_noise_knn_accuracy": 0.8556,
-  "mirrored_hand_knn_accuracy": 0.45,
-  "occluded_fingertip_knn_accuracy": 0.6444,
+  "heavy_noise_knn_accuracy": 0.85,
+  "mirrored_hand_knn_accuracy": 0.9889,
+  "handedness_detection_accuracy": 1.0,
+  "occluded_fingertip_knn_accuracy": 0.9833,
+  "occlusion_repair_trigger_rate": 1.0,
+  "clean_false_repair_rate": 0.02,
   "temporal": {
     "frames": 90,
     "raw_stable_frame_accuracy": 0.8333,
@@ -77,10 +80,10 @@
     ]
   },
   "latency_ms_per_sample": {
-    "feature_extraction": 0.03,
-    "knn_predict": 5.827,
-    "centroid_predict": 0.081,
-    "mlp_predict": 0.123
+    "feature_extraction": 0.035,
+    "knn_predict": 4.328,
+    "centroid_predict": 0.052,
+    "mlp_predict": 0.096
   },
   "scope": "Synthetic 21-landmark input only. No camera, no pose estimation model, no real hands. Metrics measure the classifier mechanics on generated data.",
   "training": {
@@ -93,6 +96,17 @@
       "thumbs_up",
       "rock_on"
     ],
+    "augmentation": "none - fingertip-dropout copies were measured and removed (see train_system); handedness canonicalised in normalisation, occluded tips repaired in feature extraction",
     "feature_count": 54
+  },
+  "previous_baseline_before_handedness_occlusion_fix": {
+    "knn_accuracy": 0.9767,
+    "centroid_accuracy": 0.9733,
+    "mlp_accuracy": 0.96,
+    "unknown_rejection_rate": 0.9933,
+    "system_known_correct_rate": 0.8133,
+    "heavy_noise_knn_accuracy": 0.8556,
+    "mirrored_hand_knn_accuracy": 0.45,
+    "occluded_fingertip_knn_accuracy": 0.6444
   }
 }
