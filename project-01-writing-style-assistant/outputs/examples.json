@@ -1,0 +1,393 @@
+{
+  "profile_summaries": {
+    "formal_analyst": {
+      "name": "formal_analyst",
+      "samples": 5,
+      "words": 179,
+      "avg_sentence_length": 11.93,
+      "sentence_length_stdev": 2.17,
+      "avg_word_length": 6.23,
+      "type_token_ratio": 0.67,
+      "contractions_per_100_words": 0.0,
+      "first_person_per_100_words": 0.0,
+      "second_person_per_100_words": 0.0,
+      "questions_per_sentence": 0.0,
+      "exclamations_per_sentence": 0.0,
+      "formal_markers_per_100_words": 18.44,
+      "casual_markers_per_100_words": 0.0,
+      "warm_markers_per_100_words": 0.56,
+      "tone_label": "formal / analytical",
+      "signature_phrases": [
+        "results indicate",
+        "therefore the",
+        "should consider",
+        "overall the",
+        "according to",
+        "the framework"
+      ],
+      "punctuation_per_100_words": {
+        "!": 0.0,
+        "?": 0.0,
+        ";": 1.12,
+        ":": 0.56,
+        ",": 10.06,
+        "\u2014": 0.0,
+        "...": 0.0,
+        "(": 0.0,
+        ")": 0.0
+      }
+    },
+    "casual_creator": {
+      "name": "casual_creator",
+      "samples": 5,
+      "words": 187,
+      "avg_sentence_length": 8.13,
+      "sentence_length_stdev": 3.59,
+      "avg_word_length": 4.16,
+      "type_token_ratio": 0.561,
+      "contractions_per_100_words": 8.56,
+      "first_person_per_100_words": 2.14,
+      "second_person_per_100_words": 4.81,
+      "questions_per_sentence": 0.087,
+      "exclamations_per_sentence": 0.13,
+      "formal_markers_per_100_words": 0.0,
+      "casual_markers_per_100_words": 15.51,
+      "warm_markers_per_100_words": 0.0,
+      "tone_label": "casual / conversational",
+      "signature_phrases": [
+        "you don't",
+        "don't need",
+        "thing you",
+        "you don't need"
+      ],
+      "punctuation_per_100_words": {
+        "!": 1.6,
+        "?": 1.07,
+        ";": 0.0,
+        ":": 0.0,
+        ",": 6.95,
+        "\u2014": 0.0,
+        "...": 0.0,
+        "(": 0.0,
+        ")": 0.0
+      }
+    },
+    "terse_engineer": {
+      "name": "terse_engineer",
+      "samples": 5,
+      "words": 95,
+      "avg_sentence_length": 3.06,
+      "sentence_length_stdev": 1.11,
+      "avg_word_length": 4.98,
+      "type_token_ratio": 0.874,
+      "contractions_per_100_words": 0.0,
+      "first_person_per_100_words": 0.0,
+      "second_person_per_100_words": 0.0,
+      "questions_per_sentence": 0.0,
+      "exclamations_per_sentence": 0.0,
+      "formal_markers_per_100_words": 0.0,
+      "casual_markers_per_100_words": 0.0,
+      "warm_markers_per_100_words": 1.05,
+      "tone_label": "terse / direct",
+      "signature_phrases": [],
+      "punctuation_per_100_words": {
+        "!": 0.0,
+        "?": 0.0,
+        ";": 0.0,
+        ":": 1.05,
+        ",": 1.05,
+        "\u2014": 0.0,
+        "...": 0.0,
+        "(": 0.0,
+        ")": 0.0
+      }
+    },
+    "warm_teacher": {
+      "name": "warm_teacher",
+      "samples": 5,
+      "words": 180,
+      "avg_sentence_length": 9,
+      "sentence_length_stdev": 3.05,
+      "avg_word_length": 4.64,
+      "type_token_ratio": 0.539,
+      "contractions_per_100_words": 0.56,
+      "first_person_per_100_words": 4.44,
+      "second_person_per_100_words": 4.44,
+      "questions_per_sentence": 0.0,
+      "exclamations_per_sentence": 0.0,
+      "formal_markers_per_100_words": 0.0,
+      "casual_markers_per_100_words": 0.0,
+      "warm_markers_per_100_words": 26.11,
+      "tone_label": "warm / teaching",
+      "signature_phrases": [
+        "the example",
+        "thank you",
+        "step by",
+        "by step",
+        "try the",
+        "thank you for",
+        "step by step",
+        "we will"
+      ],
+      "punctuation_per_100_words": {
+        "!": 0.0,
+        "?": 0.0,
+        ";": 0.56,
+        ":": 0.0,
+        ",": 8.89,
+        "\u2014": 0.0,
+        "...": 0.0,
+        "(": 0.0,
+        ")": 0.0
+      }
+    }
+  },
+  "identification_example": {
+    "best_match": "casual_creator",
+    "best_score": 65.1,
+    "all_scores": {
+      "casual_creator": 65.1,
+      "warm_teacher": 49.8,
+      "terse_engineer": 43.9,
+      "formal_analyst": 41.5
+    },
+    "margin": 15.3
+  },
+  "draft_check_example": {
+    "target_profile": "warm_teacher",
+    "draft": "The rule is applied to each example. Errors are recorded. The exercise is repeated until accuracy improves. Results are checked against the answer key.",
+    "score": {
+      "score": 46.3,
+      "components": {
+        "sentence_length": 0.607,
+        "word_length": 0.517,
+        "punctuation": 0.739,
+        "contractions": 0.69,
+        "pronouns": 0.108,
+        "function_words": 0.533,
+        "tone_markers": 0.354,
+        "signature_phrases": 0.0
+      },
+      "draft_profile": {
+        "name": "draft",
+        "samples": 1,
+        "words": 24,
+        "avg_sentence_length": 6,
+        "sentence_length_stdev": 1.73,
+        "avg_word_length": 5.17,
+        "type_token_ratio": 0.833,
+        "contractions_per_100_words": 0.0,
+        "first_person_per_100_words": 0.0,
+        "second_person_per_100_words": 0.0,
+        "questions_per_sentence": 0.0,
+        "exclamations_per_sentence": 0.0,
+        "formal_markers_per_100_words": 4.17,
+        "casual_markers_per_100_words": 0.0,
+        "warm_markers_per_100_words": 4.17,
+        "tone_label": "formal / analytical",
+        "signature_phrases": [],
+        "punctuation_per_100_words": {
+          "!": 0.0,
+          "?": 0.0,
+          ";": 0.0,
+          ":": 0.0,
+          ",": 0.0,
+          "\u2014": 0.0,
+          "...": 0.0,
+          "(": 0.0,
+          ")": 0.0
+        }
+      }
+    },
+    "suggestions": [
+      {
+        "category": "pronouns",
+        "advice": "Address the reader directly with 'you/your' \u2014 the samples speak to the reader, the draft speaks about them.",
+        "evidence": "draft 0.0/100 words, profile 4.4/100"
+      },
+      {
+        "category": "pronouns",
+        "advice": "Use first person (I/we) where the samples do; the draft hides the writer.",
+        "evidence": "draft 0.0/100 words, profile 4.4/100"
+      },
+      {
+        "category": "tone",
+        "advice": "Add warm teaching markers (together, step by step, remember, try this) \u2014 the samples guide the reader, the draft instructs.",
+        "evidence": "draft warm markers 4.2/100 words, profile 26.1/100"
+      },
+      {
+        "category": "signature_phrases",
+        "advice": "Work in one or two signature phrases naturally, for example: 'the example', 'thank you', 'step by'.",
+        "evidence": "none of the profile's repeated phrases appear in the draft"
+      }
+    ],
+    "rewrite": {
+      "original": "The rule is applied to each example. Errors are recorded. The exercise is repeated until accuracy improves. Results are checked against the answer key.",
+      "rewritten": "Let us learn this together, step by step. The rule is applied to each example. Errors are recorded. The exercise is repeated until accuracy improves. Results are checked against the answer key. Remember to try the example slowly, and thank you for your patience.",
+      "changes": [
+        "added a warm teaching frame (opening and closing template lines) because the draft never addresses the reader; delete or edit these lines if they do not fit"
+      ],
+      "score_before": 46.3,
+      "score_after": 72.4,
+      "note": "Rule-based surface adjustment only. Meaning is preserved as far as these rules allow; always read the rewrite before using it. This does not clone or impersonate anyone."
+    }
+  },
+  "mismatch_examples": [
+    {
+      "target": "formal_analyst",
+      "draft": "Hey guys, the numbers are honestly pretty awesome this quarter! You don't need to worry about churn because it's just going down and down. Really, stuff is looking super good and we're gonna celebrate!",
+      "suggestions": [
+        {
+          "category": "contractions",
+          "advice": "Expand contractions (do not, it is) \u2014 the samples almost never contract, so the draft reads too casual for this profile.",
+          "evidence": "draft 8.8/100 words, profile 0.0/100"
+        },
+        {
+          "category": "punctuation",
+          "advice": "Replace most exclamation marks with full stops; the samples rarely exclaim.",
+          "evidence": "draft 0.67 per sentence, profile 0.00"
+        },
+        {
+          "category": "punctuation",
+          "advice": "Use semicolons to join closely related clauses, as the samples do.",
+          "evidence": "draft 0.0 semicolons/100 words, profile 1.1"
+        },
+        {
+          "category": "tone",
+          "advice": "Add formal connectors the samples use (therefore, however, overall) and prefer precise nouns over casual fillers.",
+          "evidence": "draft formal markers 0.0/100 words, profile 18.4/100"
+        },
+        {
+          "category": "signature_phrases",
+          "advice": "Work in one or two signature phrases naturally, for example: 'results indicate', 'therefore the', 'should consider'.",
+          "evidence": "none of the profile's repeated phrases appear in the draft"
+        },
+        {
+          "category": "word_length",
+          "advice": "Use the samples' more precise, longer vocabulary where it fits; the draft reads simpler than the profile.",
+          "evidence": "draft 4.8 chars/word, profile 6.2"
+        }
+      ],
+      "rewrite": {
+        "original": "Hey guys, the numbers are honestly pretty awesome this quarter! You don't need to worry about churn because it's just going down and down. Really, stuff is looking super good and we're gonna celebrate!",
+        "rewritten": "The numbers are pretty strong this quarter. You do not need to worry about churn because it is going down and down. Material is looking very good and we are going to celebrate.",
+        "changes": [
+          "expanded 3 contraction(s); the profile almost never contracts",
+          "replaced 2 exclamation mark(s) with full stops; the profile rarely exclaims",
+          "formalised 8 casual marker(s) to match the profile's register"
+        ],
+        "score_before": 40.7,
+        "score_after": 48.3,
+        "note": "Rule-based surface adjustment only. Meaning is preserved as far as these rules allow; always read the rewrite before using it. This does not clone or impersonate anyone."
+      }
+    },
+    {
+      "target": "casual_creator",
+      "draft": "The analysis indicates that the tool demonstrates significant value; furthermore, the results suggest that users should consider adoption. Therefore, the overall approach is recommended for implementation.",
+      "suggestions": [
+        {
+          "category": "sentence_length",
+          "advice": "Split long sentences at 'and', 'but' or commas; aim for about 8 words per sentence.",
+          "evidence": "draft averages 13.0 words/sentence, profile 8.1"
+        },
+        {
+          "category": "contractions",
+          "advice": "Use contractions (don't, it's, we're) \u2014 this writer contracts often and the draft sounds stiffer than the samples.",
+          "evidence": "draft 0.0/100 words, profile 8.6/100"
+        },
+        {
+          "category": "pronouns",
+          "advice": "Address the reader directly with 'you/your' \u2014 the samples speak to the reader, the draft speaks about them.",
+          "evidence": "draft 0.0/100 words, profile 4.8/100"
+        },
+        {
+          "category": "pronouns",
+          "advice": "Use first person (I/we) where the samples do; the draft hides the writer.",
+          "evidence": "draft 0.0/100 words, profile 2.1/100"
+        },
+        {
+          "category": "tone",
+          "advice": "Loosen the tone with the samples' casual markers (really, just, honestly) instead of report language.",
+          "evidence": "draft casual markers 0.0/100 words, profile 15.5/100"
+        },
+        {
+          "category": "signature_phrases",
+          "advice": "Work in one or two signature phrases naturally, for example: 'you don't', 'don't need', 'thing you'.",
+          "evidence": "none of the profile's repeated phrases appear in the draft"
+        },
+        {
+          "category": "word_length",
+          "advice": "Prefer shorter, plainer words; the draft's average word is longer than the samples'.",
+          "evidence": "draft 6.7 chars/word, profile 4.2"
+        }
+      ],
+      "rewrite": {
+        "original": "The analysis indicates that the tool demonstrates significant value; furthermore, the results suggest that users should consider adoption. Therefore, the overall approach is recommended for implementation.",
+        "rewritten": "The analysis shows that the tool shows big value; also the results suggest that users should think about adoption. So the approach is recommended for doing it.",
+        "changes": [
+          "casualised 8 formal marker(s) to match the profile's register"
+        ],
+        "score_before": 30.0,
+        "score_after": 32.6,
+        "note": "Rule-based surface adjustment only. Meaning is preserved as far as these rules allow; always read the rewrite before using it. This does not clone or impersonate anyone."
+      }
+    },
+    {
+      "target": "terse_engineer",
+      "draft": "The deployment process, which involved several careful steps and a number of important checks across the whole system, was eventually completed successfully, and the team then continued to monitor the various dashboards and alerts for the remainder of the evening.",
+      "suggestions": [
+        {
+          "category": "sentence_length",
+          "advice": "Split long sentences at 'and', 'but' or commas; aim for about 3 words per sentence.",
+          "evidence": "draft averages 40.0 words/sentence, profile 3.1"
+        }
+      ],
+      "rewrite": {
+        "original": "The deployment process, which involved several careful steps and a number of important checks across the whole system, was eventually completed successfully, and the team then continued to monitor the various dashboards and alerts for the remainder of the evening.",
+        "rewritten": "The deployment process, which involved several careful steps and a number of important checks across the whole system, was eventually completed successfully. The team then continued to monitor the various dashboards and alerts for the remainder of the evening.",
+        "changes": [
+          "split 1 over-long sentence(s) toward the profile's ~3-word sentences"
+        ],
+        "score_before": 61.0,
+        "score_after": 62.4,
+        "note": "Rule-based surface adjustment only. Meaning is preserved as far as these rules allow; always read the rewrite before using it. This does not clone or impersonate anyone."
+      }
+    },
+    {
+      "target": "warm_teacher",
+      "draft": "The rule is applied to each example. Errors are recorded. The exercise is repeated until accuracy improves. Results are checked against the answer key.",
+      "suggestions": [
+        {
+          "category": "pronouns",
+          "advice": "Address the reader directly with 'you/your' \u2014 the samples speak to the reader, the draft speaks about them.",
+          "evidence": "draft 0.0/100 words, profile 4.4/100"
+        },
+        {
+          "category": "pronouns",
+          "advice": "Use first person (I/we) where the samples do; the draft hides the writer.",
+          "evidence": "draft 0.0/100 words, profile 4.4/100"
+        },
+        {
+          "category": "tone",
+          "advice": "Add warm teaching markers (together, step by step, remember, try this) \u2014 the samples guide the reader, the draft instructs.",
+          "evidence": "draft warm markers 4.2/100 words, profile 26.1/100"
+        },
+        {
+          "category": "signature_phrases",
+          "advice": "Work in one or two signature phrases naturally, for example: 'the example', 'thank you', 'step by'.",
+          "evidence": "none of the profile's repeated phrases appear in the draft"
+        }
+      ],
+      "rewrite": {
+        "original": "The rule is applied to each example. Errors are recorded. The exercise is repeated until accuracy improves. Results are checked against the answer key.",
+        "rewritten": "Let us learn this together, step by step. The rule is applied to each example. Errors are recorded. The exercise is repeated until accuracy improves. Results are checked against the answer key. Remember to try the example slowly, and thank you for your patience.",
+        "changes": [
+          "added a warm teaching frame (opening and closing template lines) because the draft never addresses the reader; delete or edit these lines if they do not fit"
+        ],
+        "score_before": 46.3,
+        "score_after": 72.4,
+        "note": "Rule-based surface adjustment only. Meaning is preserved as far as these rules allow; always read the rewrite before using it. This does not clone or impersonate anyone."
+      }
+    }
+  ]
+}
