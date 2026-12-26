@@ -1,0 +1,95 @@
+{
+  "scope": "No speech recognition model. Audio side: WAV/VAD/features/synthetic command-tone classification. Language side: transcript intent/slot parsing with confirmation and dialogue state. Actions simulated.",
+  "audio": {
+    "vad_burst_cases": 45,
+    "vad_silence_cases": 10,
+    "vad_detection_rate": 0.8889,
+    "vad_false_positives_on_silence": 0,
+    "vad_mean_iou": 0.9577,
+    "tone_cases": 40,
+    "tone_classification_accuracy": 1.0,
+    "unknown_cases": 6,
+    "unknown_rejection_rate": 1.0,
+    "failures": [
+      {
+        "kind": "vad_miss_quiet",
+        "label": "cancel"
+      },
+      {
+        "kind": "vad_miss_quiet",
+        "label": "cancel"
+      },
+      {
+        "kind": "vad_miss_quiet",
+        "label": "cancel"
+      },
+      {
+        "kind": "vad_miss_quiet",
+        "label": "cancel"
+      },
+      {
+        "kind": "vad_miss_quiet",
+        "label": "cancel"
+      }
+    ]
+  },
+  "transcripts": {
+    "cases": 30,
+    "intent_accuracy": 1.0,
+    "status_accuracy": 0.9333,
+    "slot_accuracy": 0.9167,
+    "slot_checks": 24,
+    "failures": [
+      {
+        "text": "kill the lights in the kitchen",
+        "field": "status",
+        "expected": "ok",
+        "got": "clarification"
+      },
+      {
+        "text": "remind me to call mom at five",
+        "field": "status",
+        "expected": "ok",
+        "got": "clarification"
+      },
+      {
+        "text": "remind me to call mom at five",
+        "field": "slot:task",
+        "expected": "call mom",
+        "got": "call mom at five"
+      },
+      {
+        "text": "remind me to call mom at five",
+        "field": "slot:time_text",
+        "expected": "five",
+        "got": null
+      }
+    ]
+  },
+  "dialogue": {
+    "scenarios": 5,
+    "passed": 5,
+    "details": [
+      {
+        "name": "risky action waits for confirmation, then executes",
+        "passed": true
+      },
+      {
+        "name": "risky action cancelled keeps data",
+        "passed": true
+      },
+      {
+        "name": "missing timer duration completed by follow-up",
+        "passed": true
+      },
+      {
+        "name": "missing reminder time completed by follow-up",
+        "passed": true
+      },
+      {
+        "name": "ambiguous reference clarified, nothing executed",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "sample_command_wav": {
+    "file": "outputs/sample-command.wav",
+    "intended_label": "confirm",
+    "classification": {
+      "label": "confirm",
+      "reason": "dominant 882.8 Hz within 0.3% of 880 Hz",
+      "segments": [
+        [
+          0.3,
+          0.76
+        ]
+      ],
+      "features": {
+        "duration_s": 0.46,
+        "rms": 0.34443,
+        "peak": 0.5101,
+        "zero_crossing_rate_per_s": 1906.5,
+        "spectral_centroid_hz": 979.0,
+        "dominant_freq_hz": 882.8,
+        "spectral_purity": 0.8399
+      }
+    }
+  },
+  "response_tone_wav": {
+    "file": "outputs/response-tone.wav",
+    "description": "Two-note confirmation chime (660 Hz, 990 Hz). A tone, not speech synthesis."
+  },
+  "conversation": [
+    {
+      "transcript": "remind me to call the bank at 7 pm",
+      "intent": "set_reminder",
+      "slots": {
+        "time_text": "7 pm",
+        "task": "call the bank"
+      },
+      "status": "executed",
+      "confirmed": false,
+      "response_text": "Reminder set: call the bank at 7 pm."
+    },
+    {
+      "transcript": "set a timer",
+      "intent": "set_timer",
+      "slots": {},
+      "status": "clarification",
+      "confirmed": false,
+      "response_text": "For how long should I set the timer?"
+    },
+    {
+      "transcript": "five minutes",
+      "intent": "set_timer",
+      "slots": {
+        "duration_seconds": 300
+      },
+      "status": "executed",
+      "confirmed": false,
+      "response_text": "Timer set for 300 seconds."
+    },
+    {
+      "transcript": "turn on the kitchen lights",
+      "intent": "control_lights",
+      "slots": {
+        "room": "kitchen",
+        "state": "on"
+      },
+      "status": "executed",
+      "confirmed": false,
+      "response_text": "Lights in kitchen: on (simulated)."
+    },
+    {
+      "transcript": "delete all my notes",
+      "intent": "delete_notes",
+      "slots": {},
+      "status": "confirmation_required",
+      "confirmed": false,
+      "response_text": "That would delete notes. Say yes to confirm, or no to cancel."
+    },
+    {
+      "transcript": "no",
+      "intent": "delete_notes",
+      "slots": {},
+      "status": "cancelled",
+      "confirmed": false,
+      "response_text": "Cancelled. I did not delete notes."
+    },
+    {
+      "transcript": "play some jazz",
+      "intent": "control_music",
+      "slots": {
+        "action": "play",
+        "query": "jazz"
+      },
+      "status": "executed",
+      "confirmed": false,
+      "response_text": "Playing jazz (simulated)."
+    },
+    {
+      "transcript": "what is the weather like",
+      "intent": "unknown",
+      "slots": {},
+      "status": "unknown",
+      "confirmed": false,
+      "response_text": "Sorry, I did not understand that command."
+    }
+  ],
+  "assistant_state_after_conversation": {
+    "reminders": [
+      {
+        "time_text": "7 pm",
+        "task": "call the bank"
+      }
+    ],
+    "timers": [
+      {
+        "duration_seconds": 300
+      }
+    ],
+    "notes": [],
+    "lights": {
+      "kitchen": {
+        "room": "kitchen",
+        "state": "on"
+      }
+    },
+    "music": {
+      "state": "play",
+      "query": "jazz"
+    }
+  }
+}
