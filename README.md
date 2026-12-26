@@ -31,7 +31,7 @@ Rules for the whole series:
 | 3 | [PDF Question Answering with Citations](project-03-pdf-qa-citations/) | PDF text extraction, chunking, retrieval, cited answers, refusal when the document does not say | Built |
 | 4 | [Research Agent](project-04-research-agent/) | Planning, tool choice, source grading, step budgets, and a trace you can audit | Built |
 | 5 | [Voice Command Assistant](project-05-voice-command-assistant/) | WAV/VAD/audio features, command-tone classification, transcript intent routing, confirmation gates, dialogue state — no speech recogniser, stated plainly | Built |
-| 6 | Gesture Classifier | Collecting your own labelled examples, training a small classifier, confusion-matrix honesty | Planned |
+| 6 | [Gesture Classifier](project-06-gesture-classifier/) | 21-landmark normalisation, geometric features, kNN vs centroid vs MLP, unknown rejection, temporal smoothing — no camera, stated plainly | Built |
 | 7 | Zero-Code App Builder | Generating a working app from a plain-language spec, then testing what was generated | Planned |
 
 See [ROADMAP.md](ROADMAP.md) for the build order logic and the comparison
@@ -121,6 +121,37 @@ unknown sounds, 30 labelled transcripts, 5 dialogue scenarios:
   time) are the documented failures intent accuracy would hide.
 - Dialogue scenarios **5/5**: risky actions wait for confirmation,
   missing slots complete by follow-up, ambiguity clarifies.
+
+## Project 6 results (measured, not claimed)
+
+No camera and no pose-estimation model — the classifier consumes
+21 synthetic hand landmarks, the output a hand tracker would
+produce. 540 training samples, 300 held-out test samples under
+stronger noise/rotation than training, 150 unknown-pose samples:
+
+- Forced-choice accuracy: kNN **0.9767**, nearest-centroid
+  **0.9733**, from-scratch MLP **0.9600**. With good geometric
+  features the MLP earns nothing as a classifier; its probability
+  still serves as the rejection gate. The only real confusion is
+  fist ↔ thumbs_up — they differ only in the thumb.
+- Unknown rejection **0.9933** (149/150), bought with **17.7%** of
+  genuine gestures also rejected as unknown. Temporal smoothing
+  recovers the stream (stable-frame 0.8333 → 1.0000) at a 5-frame
+  transition delay.
+- The failures are the lesson: a mirrored (left) hand scores
+  **0.4500** because normalisation does not remove handedness, one
+  occluded fingertip drops kNN to **0.6444**, and the first
+  gate-tuning objective was unsatisfiable and failed open,
+  accepting half the unknown poses until it was replaced with a
+  balanced objective tuned on validation.
+
+## Run Project 6
+
+```bash
+cd project-06-gesture-classifier
+python3 code/gesture_classifier.py
+python3 -m unittest discover -s code -v
+```
 
 ## Run Project 5
 
