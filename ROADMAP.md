@@ -43,7 +43,7 @@ to generation — each project reuses a skill from an earlier one:
 |---|---|---|
 | 1 | Writing Style Assistant | Built |
 | 2 | Inbox Action Summariser | Built |
-| 3 | PDF Question Answering with Citations | Planned |
+| 3 | PDF Question Answering with Citations | Built |
 | 4 | Research Agent | Planned |
 | 5 | Voice Command Assistant | Planned |
 | 6 | Gesture Classifier | Planned |
