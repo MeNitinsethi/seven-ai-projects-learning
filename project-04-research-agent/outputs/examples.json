@@ -1,0 +1,223 @@
+{
+  "example_run": {
+    "question": "What will the Riverton solar cooperative cost, when will construction start, and who can join?",
+    "sub_questions": [
+      {
+        "aspect": "cost",
+        "question": "What does it cost, and how is it funded? (riverton solar cooperative cost construction start join)",
+        "triggered_by": [
+          "cost"
+        ],
+        "search_query": "riverton solar cooperative cost construction start join cost price budget funding expensive spend spending money pay fee charge"
+      },
+      {
+        "aspect": "timeline",
+        "question": "What is the timeline and key dates? (riverton solar cooperative cost construction start join)",
+        "triggered_by": [
+          "when",
+          "start"
+        ],
+        "search_query": "riverton solar cooperative cost construction start join when timeline launch start deadline schedule date open opening finish"
+      },
+      {
+        "aspect": "eligibility",
+        "question": "Who can take part, and what are the eligibility rules? (riverton solar cooperative cost construction start join)",
+        "triggered_by": [
+          "join",
+          "who can"
+        ],
+        "search_query": "riverton solar cooperative cost construction start join eligible join membership qualify who can resident member"
+      }
+    ],
+    "evidence": [
+      {
+        "aspect": "cost",
+        "source_id": "S2",
+        "source_title": "Riverton council press release on community solar",
+        "sentence": "The press release puts the total project cost at 2.3 million dollars, including roof reinforcement.",
+        "doc_score": 0.2531,
+        "sentence_score": 0.2111,
+        "citation": "[S2]"
+      },
+      {
+        "aspect": "cost",
+        "source_id": "S17",
+        "source_title": "Riverton cooperative membership leaflet",
+        "sentence": "Any Riverton resident can join the solar cooperative.",
+        "doc_score": 0.2441,
+        "sentence_score": 0.2287,
+        "citation": "[S17]"
+      },
+      {
+        "aspect": "cost",
+        "source_id": "S1",
+        "source_title": "Riverton Solar Cooperative \u2014 feasibility report",
+        "sentence": "The feasibility report estimates the project cost at 1.8 million dollars.",
+        "doc_score": 0.24,
+        "sentence_score": 0.2646,
+        "citation": "[S1]"
+      },
+      {
+        "aspect": "timeline",
+        "source_id": "S1",
+        "source_title": "Riverton Solar Cooperative \u2014 feasibility report",
+        "sentence": "Construction is scheduled to start in March 2027.",
+        "doc_score": 0.3081,
+        "sentence_score": 0.4092,
+        "citation": "[S1]"
+      },
+      {
+        "aspect": "timeline",
+        "source_id": "S2",
+        "source_title": "Riverton council press release on community solar",
+        "sentence": "Construction will start in June 2027 after the roof survey is complete.",
+        "doc_score": 0.2779,
+        "sentence_score": 0.3235,
+        "citation": "[S2]"
+      },
+      {
+        "aspect": "eligibility",
+        "source_id": "S1",
+        "source_title": "Riverton Solar Cooperative \u2014 feasibility report",
+        "sentence": "Membership is open to any Riverton resident who buys at least one share.",
+        "doc_score": 0.361,
+        "sentence_score": 0.5388,
+        "citation": "[S1]"
+      },
+      {
+        "aspect": "eligibility",
+        "source_id": "S2",
+        "source_title": "Riverton council press release on community solar",
+        "sentence": "Residents can join the cooperative by buying a share for 250 dollars.",
+        "doc_score": 0.3093,
+        "sentence_score": 0.4073,
+        "citation": "[S2]"
+      }
+    ],
+    "conflicts": [
+      {
+        "type": "numeric",
+        "unit": "million dollars",
+        "a": {
+          "source_id": "S2",
+          "value": "2.3 million dollars",
+          "sentence": "The press release puts the total project cost at 2.3 million dollars, including roof reinforcement."
+        },
+        "b": {
+          "source_id": "S1",
+          "value": "1.8 million dollars",
+          "sentence": "The feasibility report estimates the project cost at 1.8 million dollars."
+        },
+        "shared_context": [
+          "cost",
+          "dollars",
+          "million",
+          "project"
+        ]
+      },
+      {
+        "type": "date",
+        "unit": "month-year",
+        "a": {
+          "source_id": "S1",
+          "value": "March 2027",
+          "sentence": "Construction is scheduled to start in March 2027."
+        },
+        "b": {
+          "source_id": "S2",
+          "value": "June 2027",
+          "sentence": "Construction will start in June 2027 after the roof survey is complete."
+        },
+        "shared_context": [
+          "2027",
+          "construction",
+          "start"
+        ]
+      }
+    ],
+    "claim_verdicts": [
+      {
+        "claim": "The Riverton solar array capacity is 2.4 MW",
+        "verdict": "supported",
+        "reason": "number 2.4 MW matches [S1]",
+        "evidence": {
+          "source_id": "S1",
+          "sentence": "The Riverton Solar Cooperative plans a solar array with a capacity of 2.4 MW on the old depot roof.",
+          "coverage": 1.0
+        },
+        "best_coverage": 1.0
+      },
+      {
+        "claim": "The Riverton solar array capacity is 5.0 MW",
+        "verdict": "conflicting",
+        "reason": "claim says 5.0 MW but [S1] says 2.4 MW",
+        "evidence": {
+          "source_id": "S1",
+          "sentence": "The Riverton Solar Cooperative plans a solar array with a capacity of 2.4 MW on the old depot roof.",
+          "coverage": 1.0
+        },
+        "best_coverage": 1.0
+      },
+      {
+        "claim": "Residents strongly oppose the solar cooperative",
+        "verdict": "unsupported",
+        "reason": "no sentence covers the claim",
+        "evidence": {
+          "source_id": "S3",
+          "sentence": "A survey of 480 Riverton residents found that 68 percent support the solar cooperative.",
+          "coverage": 0.6
+        },
+        "best_coverage": 0.6
+      }
+    ],
+    "gaps": [
+      "2 conflicting figure(s) need a primary-source check before quoting.",
+      "Corpus is a local synthetic simulation; no live web sources were consulted."
+    ],
+    "trace": [
+      {
+        "step": "plan",
+        "detail": [
+          "cost: What does it cost, and how is it funded? (riverton solar cooperative cost construction start join) (triggered by ['cost'])",
+          "timeline: What is the timeline and key dates? (riverton solar cooperative cost construction start join) (triggered by ['when', 'start'])",
+          "eligibility: Who can take part, and what are the eligibility rules? (riverton solar cooperative cost construction start join) (triggered by ['join', 'who can'])"
+        ]
+      },
+      {
+        "step": "search+extract",
+        "detail": [
+          "cost <- [S2] doc=0.2531 sent=0.2111: The press release puts the total project cost at 2.3 million dollars, including roof reinforcement.",
+          "cost <- [S17] doc=0.2441 sent=0.2287: Any Riverton resident can join the solar cooperative.",
+          "cost <- [S1] doc=0.24 sent=0.2646: The feasibility report estimates the project cost at 1.8 million dollars.",
+          "timeline <- [S1] doc=0.3081 sent=0.4092: Construction is scheduled to start in March 2027.",
+          "timeline <- [S2] doc=0.2779 sent=0.3235: Construction will start in June 2027 after the roof survey is complete.",
+          "eligibility <- [S1] doc=0.361 sent=0.5388: Membership is open to any Riverton resident who buys at least one share.",
+          "eligibility <- [S2] doc=0.3093 sent=0.4073: Residents can join the cooperative by buying a share for 250 dollars."
+        ]
+      },
+      {
+        "step": "conflict-check",
+        "detail": [
+          "numeric conflict on million dollars: 2.3 million dollars [S2] vs 1.8 million dollars [S1]",
+          "date conflict on month-year: March 2027 [S1] vs June 2027 [S2]"
+        ]
+      },
+      {
+        "step": "claim-verification",
+        "detail": [
+          "supported: The Riverton solar array capacity is 2.4 MW \u2014 number 2.4 MW matches [S1]",
+          "conflicting: The Riverton solar array capacity is 5.0 MW \u2014 claim says 5.0 MW but [S1] says 2.4 MW",
+          "unsupported: Residents strongly oppose the solar cooperative \u2014 no sentence covers the claim"
+        ]
+      },
+      {
+        "step": "gaps",
+        "detail": [
+          "2 conflicting figure(s) need a primary-source check before quoting.",
+          "Corpus is a local synthetic simulation; no live web sources were consulted."
+        ]
+      }
+    ],
+    "report_markdown": "# Research report: What will the Riverton solar cooperative cost, when will construction start, and who can join?\n\n> Local synthetic corpus simulation \u2014 invented sources, no live web research. Citations refer to corpus source IDs.\n\n## Executive summary\n\nPlanned 3 sub-question(s) (cost, timeline, eligibility), gathered 7 cited evidence sentence(s) from 3 source(s), and found 2 conflict(s) between sources. Findings below quote sources verbatim; anything not quoted is not claimed.\n\n## Findings by sub-question\n\n### cost: What does it cost, and how is it funded? (riverton solar cooperative cost construction start join)\n- The press release puts the total project cost at 2.3 million dollars, including roof reinforcement. [S2]\n- Any Riverton resident can join the solar cooperative. [S17]\n- The feasibility report estimates the project cost at 1.8 million dollars. [S1]\n\n### timeline: What is the timeline and key dates? (riverton solar cooperative cost construction start join)\n- Construction is scheduled to start in March 2027. [S1]\n- Construction will start in June 2027 after the roof survey is complete. [S2]\n\n### eligibility: Who can take part, and what are the eligibility rules? (riverton solar cooperative cost construction start join)\n- Membership is open to any Riverton resident who buys at least one share. [S1]\n- Residents can join the cooperative by buying a share for 250 dollars. [S2]\n\n## Evidence table\n\n| Aspect | Source | Evidence | Doc score |\n|---|---|---|---|\n| cost | [S2] Riverton council press release on community solar | The press release puts the total project cost at 2.3 million dollars, including roof reinforcement. | 0.2531 |\n| cost | [S17] Riverton cooperative membership leaflet | Any Riverton resident can join the solar cooperative. | 0.2441 |\n| cost | [S1] Riverton Solar Cooperative \u2014 feasibility report | The feasibility report estimates the project cost at 1.8 million dollars. | 0.24 |\n| timeline | [S1] Riverton Solar Cooperative \u2014 feasibility report | Construction is scheduled to start in March 2027. | 0.3081 |\n| timeline | [S2] Riverton council press release on community solar | Construction will start in June 2027 after the roof survey is complete. | 0.2779 |\n| eligibility | [S1] Riverton Solar Cooperative \u2014 feasibility report | Membership is open to any Riverton resident who buys at least one share. | 0.361 |\n| eligibility | [S2] Riverton council press release on community solar | Residents can join the cooperative by buying a share for 250 dollars. | 0.3093 |\n\n## Conflicts between sources\n\n- **numeric (million dollars)**: 2.3 million dollars [S2] vs 1.8 million dollars [S1]\n- **date (month-year)**: March 2027 [S1] vs June 2027 [S2]\n\n## Claim verification\n\n- **supported** \u2014 The Riverton solar array capacity is 2.4 MW (number 2.4 MW matches [S1])\n- **conflicting** \u2014 The Riverton solar array capacity is 5.0 MW (claim says 5.0 MW but [S1] says 2.4 MW)\n- **unsupported** \u2014 Residents strongly oppose the solar cooperative (no sentence covers the claim)\n\n## Gaps and limits\n\n- 2 conflicting figure(s) need a primary-source check before quoting.\n- Corpus is a local synthetic simulation; no live web sources were consulted.\n\n## Sources\n\n- [S1] Riverton Solar Cooperative \u2014 feasibility report (report, 2026-03-14) \u2014 synthetic source invented for this project\n- [S17] Riverton cooperative membership leaflet (leaflet, 2026-06-20) \u2014 synthetic source invented for this project\n- [S2] Riverton council press release on community solar (press release, 2026-06-02) \u2014 synthetic source invented for this project\n"
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "corpus": {
+    "sources": 18,
+    "note": "original synthetic corpus, local simulation, no live web"
+  },
+  "tasks": 8,
+  "subquestion_coverage": 1.0,
+  "source_recall": 0.9048,
+  "conflict_detection": {
+    "precision": 0.8,
+    "recall": 1.0,
+    "tp": 4,
+    "fp": 1,
+    "fn": 0
+  },
+  "citation_correctness": 1.0,
+  "claims": 18,
+  "claim_verdict_accuracy": 1.0,
+  "claim_support_precision": 1.0,
+  "task_rows": [
+    {
+      "question": "What will the Riverton solar cooperative cost, when will construction start, and who can join?",
+      "planned_aspects": [
+        "cost",
+        "eligibility",
+        "timeline"
+      ],
+      "expected_aspects": [
+        "cost",
+        "timeline",
+        "eligibility"
+      ],
+      "sources_found": [
+        "S1",
+        "S17",
+        "S2"
+      ],
+      "expected_sources": [
+        "S1",
+        "S2",
+        "S4",
+        "S17"
+      ],
+      "conflicts_found": 2,
+      "expect_conflict": true
+    },
+    {
+      "question": "What are the benefits and risks of the Riverton solar cooperative?",
+      "planned_aspects": [
+        "benefits",
+        "risks"
+      ],
+      "expected_aspects": [
+        "benefits",
+        "risks"
+      ],
+      "sources_found": [
+        "S1",
+        "S17",
+        "S2",
+        "S3"
+      ],
+      "expected_sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "conflicts_found": 1,
+      "expect_conflict": false
+    },
+    {
+      "question": "How many visits did the Northfield makerspace get, and what did it cost to set up?",
+      "planned_aspects": [
+        "capacity",
+        "cost"
+      ],
+      "expected_aspects": [
+        "capacity",
+        "cost"
+      ],
+      "sources_found": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "expected_sources": [
+        "S5",
+        "S7"
+      ],
+      "conflicts_found": 2,
+      "expect_conflict": true
+    },
+    {
+      "question": "When does the Eastfield makerspace open and what is its budget?",
+      "planned_aspects": [
+        "cost",
+        "timeline"
+      ],
+      "expected_aspects": [
+        "timeline",
+        "cost"
+      ],
+      "sources_found": [
+        "S18",
+        "S6",
+        "S7"
+      ],
+      "expected_sources": [
+        "S6",
+        "S7"
+      ],
+      "conflicts_found": 0,
+      "expect_conflict": false
+    },
+    {
+      "question": "How do electric buses compare with diesel buses on running cost and emissions benefit?",
+      "planned_aspects": [
+        "benefits",
+        "comparison",
+        "cost"
+      ],
+      "expected_aspects": [
+        "comparison",
+        "cost",
+        "benefits"
+      ],
+      "sources_found": [
+        "S10",
+        "S18",
+        "S8",
+        "S9"
+      ],
+      "expected_sources": [
+        "S8",
+        "S9"
+      ],
+      "conflicts_found": 1,
+      "expect_conflict": true
+    },
+    {
+      "question": "What are the risks and performance results of the electric bus pilot?",
+      "planned_aspects": [
+        "performance",
+        "risks"
+      ],
+      "expected_aspects": [
+        "risks",
+        "performance"
+      ],
+      "sources_found": [
+        "S10",
+        "S11",
+        "S8",
+        "S9"
+      ],
+      "expected_sources": [
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "conflicts_found": 0,
+      "expect_conflict": false
+    },
+    {
+      "question": "Does remote work improve productivity performance, and what are the risks for junior staff?",
+      "planned_aspects": [
+        "benefits",
+        "performance",
+        "risks"
+      ],
+      "expected_aspects": [
+        "performance",
+        "risks"
+      ],
+      "sources_found": [
+        "S1",
+        "S11",
+        "S12",
+        "S3",
+        "S8"
+      ],
+      "expected_sources": [
+        "S11",
+        "S12"
+      ],
+      "conflicts_found": 0,
+      "expect_conflict": false
+    },
+    {
+      "question": "What capacity will the Riverton solar array have and how many households will it supply?",
+      "planned_aspects": [
+        "capacity"
+      ],
+      "expected_aspects": [
+        "capacity"
+      ],
+      "sources_found": [
+        "S1",
+        "S14",
+        "S2"
+      ],
+      "expected_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "conflicts_found": 1,
+      "expect_conflict": true
+    }
+  ],
+  "claim_rows": [
+    {
+      "claim": "The Riverton solar array capacity is 2.4 MW",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 2.4 MW matches [S1]",
+      "correct": true
+    },
+    {
+      "claim": "The Riverton solar array capacity is 5.0 MW",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "reason": "claim says 5.0 MW but [S1] says 2.4 MW",
+      "correct": true
+    },
+    {
+      "claim": "A cooperative share costs 250 dollars",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 250 dollars matches [S17]",
+      "correct": true
+    },
+    {
+      "claim": "A cooperative share costs 500 dollars",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "reason": "claim says 500 dollars but [S17] says 250 dollars",
+      "correct": true
+    },
+    {
+      "claim": "The makerspace recorded 9400 visits in its first year",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 9400 visits matches [S5]",
+      "correct": true
+    },
+    {
+      "claim": "The makerspace recorded 20000 visits in its first year",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "reason": "claim says 20000 visits but [S5] says 9400 visits",
+      "correct": true
+    },
+    {
+      "claim": "Electric buses cost 0.42 dollars per kilometre to run",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 0.42 dollars per kilometre matches [S8]",
+      "correct": true
+    },
+    {
+      "claim": "The city will buy 200 electric buses next year",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "reason": "no sentence covers the claim",
+      "correct": true
+    },
+    {
+      "claim": "Remote workers completed 9 percent more tasks per week",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 9 percent matches [S11]",
+      "correct": true
+    },
+    {
+      "claim": "Remote work doubles company revenue",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "reason": "no sentence covers the claim",
+      "correct": true
+    },
+    {
+      "claim": "The solar cooperative will pay dividends in the first year",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "reason": "no sentence covers the claim",
+      "correct": true
+    },
+    {
+      "claim": "Membership is free for library card holders",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "coverage 1.0 from [S5]",
+      "correct": true
+    },
+    {
+      "claim": "The Eastfield makerspace budget is 240000 dollars",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 240000 dollars matches [S7]",
+      "correct": true
+    },
+    {
+      "claim": "The battery range is 320 kilometres per charge",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 320 kilometres matches [S16]",
+      "correct": true
+    },
+    {
+      "claim": "The battery range is 900 kilometres per charge",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "reason": "claim says 900 kilometres but [S16] says 320 kilometres",
+      "correct": true
+    },
+    {
+      "claim": "The cooperative array will supply 620 households",
+      "expected": "supported",
+      "predicted": "supported",
+      "reason": "number 620 households matches [S1]",
+      "correct": true
+    },
+    {
+      "claim": "The cooperative array will supply 5000 households",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "reason": "claim says 5000 households but [S1] says 620 households",
+      "correct": true
+    },
+    {
+      "claim": "Residents strongly oppose the solar cooperative",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "reason": "no sentence covers the claim",
+      "correct": true
+    }
+  ]
+}
