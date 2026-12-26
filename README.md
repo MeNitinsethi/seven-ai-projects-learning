@@ -32,7 +32,7 @@ Rules for the whole series:
 | 4 | [Research Agent](project-04-research-agent/) | Planning, tool choice, source grading, step budgets, and a trace you can audit | Built |
 | 5 | [Voice Command Assistant](project-05-voice-command-assistant/) | WAV/VAD/audio features, command-tone classification, transcript intent routing, confirmation gates, dialogue state — no speech recogniser, stated plainly | Built |
 | 6 | [Gesture Classifier](project-06-gesture-classifier/) | 21-landmark normalisation, geometric features, kNN vs centroid vs MLP, unknown rejection, temporal smoothing — no camera, stated plainly | Built |
-| 7 | Zero-Code App Builder | Generating a working app from a plain-language spec, then testing what was generated | Planned |
+| 7 | [Zero-Code App Builder](project-07-zero-code-app-builder/) | Prompt → app schema → single-file HTML app; template routing, generated-code validation, XSS-safe rendering, honest refusals | Built |
 
 See [ROADMAP.md](ROADMAP.md) for the build order logic and the comparison
 rules that keep the series honest.
@@ -153,6 +153,55 @@ stronger noise/rotation than training, 150 unknown-pose samples:
   objective was also unsatisfiable and failed open, accepting
   half the unknown poses until it was replaced with a balanced
   objective tuned on validation.
+
+## Project 7 results (measured, not claimed)
+
+A deterministic prompt → schema → single-file HTML app generator.
+No language model, no backend: generated apps are single-user
+`localStorage` CRUD apps, and requests for login, payments, sync,
+or deployment are refused with an explanation. 20 labelled prompts,
+5 unsupported, 3 vague, 6 harder probes, 3 generated sample apps:
+
+- Template, theme, and feature accuracy **1.0000** on the labelled
+  set — a ceiling, since three routing bugs (generic "tracker"
+  outvoting specific templates, short-but-specific prompts flagged
+  vague, comma-broken colour matching) were found by this set and
+  fixed against it; first run was 0.7500.
+- Harder probes, not tuned against: **0.8333**. "Track my water
+  intake" routes to the generic tracker, not habit — keyword
+  routing has no notion of intent, and unseen domains get generic
+  fields.
+- Unsupported requests refused **5/5**, vague prompts clarified
+  **3/3**. Generated-HTML checks all pass on 3/3 sample apps
+  (labels, features, no external resources, no `innerHTML`,
+  aria-live), generated JavaScript passes `node --check`, and a
+  `<script>` title probe appears only escaped in the output.
+
+## Series summary — all seven built
+
+| # | Project | Headline measured result | Honest limit |
+|---|---|---|---|
+| 1 | Writing Style Assistant | Author ID 16/16, own/other score 71.5 vs 43.2 | Synthetic distinct styles; surface rules cannot fix structure |
+| 2 | Inbox Action Summariser | Category 0.9615, action F1 0.8718 | Implicit requests missed; others' commitments false-positive |
+| 3 | PDF Q&A with Citations | Page recall@3 0.9500, citation correctness 0.9500 | Vocabulary-gap paraphrase refused; no OCR |
+| 4 | Research Agent | Source recall 0.9048, conflict recall 1.0000 | Local synthetic corpus, not web research |
+| 5 | Voice Command Assistant | VAD 45/45, intent 30/30, slots 0.9167 | No speech recogniser — stated missing middle |
+| 6 | Gesture Classifier | kNN 0.9767, unknown rejection 0.9933, left hand 0.9889 | Synthetic landmarks; no camera or pose model |
+| 7 | Zero-Code App Builder | Routing 20/20 labelled, 5/6 hard probes, refusals 5/5 | Keyword routing; single-user localStorage apps only |
+
+The through-line: every project measures before it claims, states
+what is missing instead of faking it (recogniser, camera, backend,
+web), and treats refusal — of a question, a claim, a gesture, an
+app spec — as a correct output, not a failure. Perfect scores are
+labelled ceilings of synthetic tests throughout.
+
+## Run Project 7
+
+```bash
+cd project-07-zero-code-app-builder
+python3 code/app_builder.py
+python3 -m unittest discover -s code -v
+```
 
 ## Run Project 6
 

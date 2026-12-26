@@ -47,4 +47,6 @@ to generation — each project reuses a skill from an earlier one:
 | 4 | Research Agent | Built |
 | 5 | Voice Command Assistant | Built |
 | 6 | Gesture Classifier | Built |
-| 7 | Zero-Code App Builder | Planned |
+| 7 | Zero-Code App Builder | Built |
+
+All seven projects are built. Series complete.
