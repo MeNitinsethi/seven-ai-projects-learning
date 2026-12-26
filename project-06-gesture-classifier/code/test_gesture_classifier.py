@@ -58,13 +58,67 @@ class TestLandmarksAndFeatures(unittest.TestCase):
         b = gc.sample_landmarks("peace", random.Random(3))
         self.assertEqual(a, b)
 
-    def test_mirror_changes_features(self):
-        # Documented limitation: left-hand mirror is not corrected.
-        points = gc.canonical_landmarks("thumbs_up")
-        mirrored = [(-x, y) for x, y in points]
-        self.assertNotEqual(
-            [round(v, 3) for v in gc.extract_features(points)],
-            [round(v, 3) for v in gc.extract_features(mirrored)])
+    def test_mirror_is_canonicalised_to_same_features(self):
+        # Left hand must land in the same feature space as right.
+        for gesture in gc.GESTURES:
+            points = gc.canonical_landmarks(gesture)
+            mirrored = [(-x, y) for x, y in points]
+            for a, b in zip(gc.extract_features(points),
+                            gc.extract_features(mirrored)):
+                self.assertAlmostEqual(a, b, places=6)
+
+    def test_handedness_detection(self):
+        for gesture in gc.GESTURES + gc.UNKNOWN_POSES:
+            points = gc.canonical_landmarks(gesture)
+            self.assertEqual(gc.detect_handedness(points), "right")
+            mirrored = [(-x, y) for x, y in points]
+            self.assertEqual(gc.detect_handedness(mirrored), "left")
+            # Detection survives camera transform + mirroring.
+            self.assertEqual(
+                gc.detect_handedness(transform(mirrored)), "left")
+
+    def test_handedness_detection_on_noisy_samples(self):
+        right = gc.make_dataset(gc.GESTURES, 10, seed=21, noise=0.030,
+                                max_rotation=80.0, curl_jitter=0.13)
+        left = gc.make_dataset(gc.GESTURES, 10, seed=22, noise=0.030,
+                               max_rotation=80.0, curl_jitter=0.13,
+                               mirror=True)
+        self.assertTrue(all(gc.detect_handedness(p) == "right"
+                            for p, _ in right))
+        self.assertTrue(all(gc.detect_handedness(p) == "left"
+                            for p, _ in left))
+
+    def test_clean_canonical_landmarks_are_not_repaired(self):
+        for gesture in gc.GESTURES + gc.UNKNOWN_POSES:
+            _p, repaired = gc.repair_occluded(
+                gc.normalize(gc.canonical_landmarks(gesture)))
+            self.assertEqual(repaired, [])
+
+    def test_occluded_fingertip_is_repaired_closer_to_truth(self):
+        for gesture in gc.GESTURES:
+            points = gc.canonical_landmarks(gesture)
+            truth = gc.normalize(points)
+            for finger in gc.FINGER_ORDER:
+                for mode in ("knuckle", "joint"):
+                    occluded = gc.occlude_fingertip(points, finger, mode)
+                    repaired_pts, repaired = gc.repair_occluded(
+                        gc.normalize(occluded))
+                    self.assertIn(finger, repaired)
+                    tip = gc.FINGERS[finger][-1]
+                    before = gc._dist(gc.normalize(occluded)[tip],
+                                      truth[tip])
+                    after = gc._dist(repaired_pts[tip], truth[tip])
+                    self.assertLess(after, before)
+
+    def test_occluded_features_match_clean_features_closely(self):
+        # Repair should move features most of the way back, not just
+        # change them: occluded point gesture, index tip lost.
+        points = gc.canonical_landmarks("point")
+        clean = gc.extract_features(points)
+        occluded = gc.extract_features(
+            gc.occlude_fingertip(points, "index"))
+        self.assertLess(
+            max(abs(a - b) for a, b in zip(clean, occluded)), 0.35)
 
 
 class TestClassifiers(unittest.TestCase):
@@ -120,6 +174,37 @@ class TestClassifiers(unittest.TestCase):
         system.min_mlp_probability = 0.99
         result = system.predict(gc.canonical_landmarks("open_palm"))
         self.assertEqual(result["label"], gc.UNKNOWN)
+
+    def test_mirrored_canonical_gestures_classified_by_knn(self):
+        for gesture in gc.GESTURES:
+            mirrored = [(-x, y)
+                        for x, y in gc.canonical_landmarks(gesture)]
+            label, _share, _dist = self.system.knn.predict(
+                gc.extract_features(mirrored))
+            self.assertEqual(label, gesture)
+            result = self.system.predict(mirrored)
+            self.assertEqual(result["handedness"], "left")
+
+    def test_occluded_canonical_gestures_classified_by_knn(self):
+        # Every gesture with each fingertip collapsed to its
+        # knuckle: repair + classifier should recover the label.
+        correct = total = 0
+        for gesture in gc.GESTURES:
+            points = gc.canonical_landmarks(gesture)
+            for finger in gc.FINGER_ORDER:
+                occluded = gc.occlude_fingertip(points, finger)
+                label, _s, _d = self.system.knn.predict(
+                    gc.extract_features(occluded))
+                total += 1
+                correct += label == gesture
+        self.assertGreaterEqual(correct / total, 0.9)
+
+    def test_predict_reports_repaired_finger(self):
+        occluded = gc.occlude_fingertip(
+            gc.canonical_landmarks("peace"), "index")
+        result = self.system.predict(occluded)
+        self.assertEqual(result["repaired_fingers"], ["index"])
+        self.assertEqual(result["label"], "peace")
 
     def test_held_out_accuracy_is_high_on_synthetic(self):
         test = gc.make_dataset(gc.GESTURES, 20, seed=99, noise=0.030,

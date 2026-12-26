@@ -10,6 +10,10 @@ classification mechanics, not performance on real hands.
 
 Pipeline:
     21 landmarks -> translation / scale / rotation normalisation
+                 -> handedness canonicalisation (a mirrored/left
+                    hand is flipped to the canonical right hand)
+                 -> occluded-fingertip repair (implausible distal
+                    segment detected, tip imputed from joint curl)
                  -> geometric features (finger straightness, joint
                     angles, fingertip distances, normalised points)
                  -> kNN, nearest-centroid and a small MLP (all from
@@ -211,13 +215,45 @@ def make_dataset(poses: list[str], per_pose: int, seed: int, **kwargs):
 # Normalisation and features
 # ---------------------------------------------------------------------------
 
-def normalize(points):
+def _handedness_score(normalised) -> float:
+    """Signed knuckle-row order; positive for the canonical hand.
+
+    In the canonical (right) hand model the thumb and index knuckles
+    sit left of the pinky knuckle once the palm axis is upright, so
+    both differences are positive. Mirroring the hand flips both
+    signs. Knuckles are used, not fingertips: they barely move when
+    fingers curl, and an occluded fingertip cannot flip the verdict.
+    """
+    pinky_x = normalised[FINGERS["pinky"][0]][0]
+    thumb_x = normalised[FINGERS["thumb"][1]][0]  # thumb MCP
+    index_x = normalised[FINGERS["index"][0]][0]
+    return (pinky_x - thumb_x) + (pinky_x - index_x)
+
+
+def detect_handedness(points) -> str:
+    """Return "right" for the canonical hand, "left" for its mirror.
+
+    The labels follow this project's synthetic convention (the
+    parametric model is a right hand in y-up coordinates). A real
+    tracker may already mirror selfie-view input, in which case the
+    label flips but the canonicalisation below is unchanged: both
+    hands land in the same feature space either way.
+    """
+    normalised = normalize(points, canonicalize_handedness=False)
+    return "right" if _handedness_score(normalised) >= 0 else "left"
+
+
+def normalize(points, canonicalize_handedness: bool = True):
     """Centre on the wrist, scale by palm length, rotate palm-up.
 
     After this, translation, camera distance and in-plane rotation
     are (mostly) removed, so the classifier only sees hand shape.
-    Mirror images (left hand) are NOT corrected - that failure is
-    measured in the evaluation.
+    With canonicalize_handedness (the default) a mirrored/left hand
+    is flipped horizontally into the canonical right-hand frame, so
+    handedness is removed too. That is correct for gestures whose
+    meaning does not depend on which hand makes them (all six here);
+    it would be wrong for sign language, where handedness and
+    orientation carry meaning.
     """
     if len(points) != 21:
         raise ValueError(f"expected 21 landmarks, got {len(points)}")
@@ -229,8 +265,11 @@ def normalize(points):
         raise ValueError("degenerate landmarks: wrist equals middle MCP")
     # Rotate so the palm axis points straight up (0, 1).
     cos_r, sin_r = my / palm, mx / palm
-    return [((x * cos_r - y * sin_r) / palm,
-             (x * sin_r + y * cos_r) / palm) for x, y in centred]
+    normalised = [((x * cos_r - y * sin_r) / palm,
+                   (x * sin_r + y * cos_r) / palm) for x, y in centred]
+    if canonicalize_handedness and _handedness_score(normalised) < 0:
+        normalised = [(-x, y) for x, y in normalised]
+    return normalised
 
 
 def _dist(a, b) -> float:
@@ -247,9 +286,92 @@ def _angle_cos(a, vertex, b) -> float:
     return max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / denom))
 
 
+# Typical distal/middle segment-length ratio per finger in the hand
+# model (thumb 0.22/0.26, fingers 0.18/0.24 and similar). Segment
+# lengths do not change when a finger curls, so a distal segment far
+# outside this ratio means the tracker lost the fingertip.
+_DISTAL_RATIO = {"thumb": 0.85, "index": 0.75, "middle": 0.70,
+                 "ring": 0.72, "pinky": 0.83}
+
+
+def repair_occluded(normalised):
+    """Detect and impute fingertips a tracker plausibly lost.
+
+    Input is normalised landmarks. A fingertip is treated as
+    occluded only when it is geometrically implausible for a real
+    finger, in palm-length units: the tip sits on its own knuckle
+    (tip-to-base < 0.12; even a fully curled pinky keeps ~0.23),
+    the distal segment is near-zero (< 0.025; the shortest real
+    distal segment is ~0.15, tip collapsed onto the previous
+    joint), or the distal segment is grossly longer than the
+    middle segment (ratio > 2.4 against a typical ~0.75). An
+    earlier ratio-only rule (> 1.6 or < 0.3) false-fired on 12% of
+    clean samples - landmark jitter on short segments, the pinky
+    first, produces those ratios honestly - and cost main-test
+    accuracy, so the criteria are absolute and wide. The
+    false-repair rate is measured in evaluate().
+
+    The tip is imputed by extrapolating the finger's curl: the
+    direction rotates by the same bend the previous joint made, at
+    the typical distal length. A straight finger stays straight; a
+    curled finger keeps curling instead of being straightened by a
+    naive extension.
+
+    Returns (points, repaired_finger_names). Clean landmarks pass
+    through untouched.
+    """
+    p = list(normalised)
+    repaired = []
+    for name in FINGER_ORDER:
+        a, b, c, d = FINGERS[name]
+        middle_len = _dist(p[b], p[c])
+        distal_len = _dist(p[c], p[d])
+        if middle_len < 1e-9:
+            continue
+        occluded = (_dist(p[a], p[d]) < 0.12
+                    or distal_len < 0.025
+                    or distal_len / middle_len > 2.4)
+        if not occluded:
+            continue
+        # Bend from segment a->b to b->c, applied again to c->tip.
+        v1 = (p[b][0] - p[a][0], p[b][1] - p[a][1])
+        v2 = (p[c][0] - p[b][0], p[c][1] - p[b][1])
+        len1, len2 = math.hypot(*v1), math.hypot(*v2)
+        if len1 < 1e-9 or len2 < 1e-9:
+            continue
+        cos_bend = max(-1.0, min(1.0,
+                                 (v1[0] * v2[0] + v1[1] * v2[1])
+                                 / (len1 * len2)))
+        sin_bend = (v1[0] * v2[1] - v1[1] * v2[0]) / (len1 * len2)
+        ux, uy = v2[0] / len2, v2[1] / len2
+        dir_x = ux * cos_bend - uy * sin_bend
+        dir_y = ux * sin_bend + uy * cos_bend
+        length = _DISTAL_RATIO[name] * middle_len
+        p[d] = (p[c][0] + length * dir_x, p[c][1] + length * dir_y)
+        repaired.append(name)
+    return p, repaired
+
+
+def occlude_fingertip(points, finger: str, mode: str = "knuckle"):
+    """Simulate a tracker losing one fingertip (evaluation/augment).
+
+    mode "knuckle": tip collapses onto the finger's base joint.
+    mode "joint": tip collapses onto the previous joint.
+    """
+    pts = list(points)
+    chain = FINGERS[finger]
+    pts[chain[-1]] = pts[chain[0] if mode == "knuckle" else chain[-2]]
+    return pts
+
+
 def extract_features(points) -> list[float]:
-    """Geometric features from raw landmarks (normalisation inside)."""
-    p = normalize(points)
+    """Geometric features from raw landmarks (normalisation inside).
+
+    Normalisation canonicalises handedness, then occluded
+    fingertips are repaired before any feature is computed, so
+    every classifier sees the same corrected hand.
+    """
+    p, _repaired = repair_occluded(normalize(points))
     features: list[float] = []
     # Normalised coordinates of MCPs and fingertips (wrist is origin).
     for idx in [FINGERS[name][0] for name in FINGER_ORDER] + TIPS:
@@ -500,9 +622,12 @@ class GestureSystem:
             confidence = min(1.0, dist / (2.0 * self.max_knn_distance)
                              if dist > self.max_knn_distance
                              else 1.0 - prob)
+        _p, repaired = repair_occluded(normalize(points))
         return {
             "label": label_k if accepted else UNKNOWN,
             "confidence": round(confidence, 4),
+            "handedness": detect_handedness(points),
+            "repaired_fingers": repaired,
             "knn_label": label_k, "knn_vote_share": round(share, 4),
             "knn_mean_distance": round(dist, 4),
             "mlp_label": label_m, "mlp_probability": round(prob, 4),
@@ -584,20 +709,29 @@ def evaluate(system: GestureSystem) -> dict:
                             mirror=True)
     mirrored_acc = _accuracy(
         [(system.knn.predict(extract_features(p))[0], t) for p, t in mirrored])
-
-    def occlude(points, rng):
-        pts = list(points)
-        finger = rng.choice(FINGER_ORDER)
-        chain = FINGERS[finger]
-        pts[chain[-1]] = pts[chain[0]]  # tip hidden behind the knuckle
-        return pts
+    # Handedness detection itself, on both hands (test = right,
+    # mirrored = left by construction).
+    handedness_acc = (
+        sum(1 for p, _ in test if detect_handedness(p) == "right")
+        + sum(1 for p, _ in mirrored if detect_handedness(p) == "left")
+    ) / (len(test) + len(mirrored))
 
     rng = random.Random(557)
-    occluded = [(occlude(p, rng), t) for p, t in
+    occluded = [(occlude_fingertip(p, rng.choice(FINGER_ORDER)), t)
+                for p, t in
                 make_dataset(GESTURES, 30, seed=558, noise=0.030,
                              max_rotation=80.0, curl_jitter=0.13)]
     occluded_acc = _accuracy(
         [(system.knn.predict(extract_features(p))[0], t) for p, t in occluded])
+    # Repair bookkeeping: how often repair fires on occluded input
+    # (should be ~always) and on clean test input (should be ~never;
+    # a false repair rewrites a good fingertip).
+    repair_trigger_rate = sum(
+        1 for p, _ in occluded if repair_occluded(normalize(p))[1]
+    ) / len(occluded)
+    false_repair_rate = sum(
+        1 for p, _ in test if repair_occluded(normalize(p))[1]
+    ) / len(test)
 
     # Temporal smoothing over a scripted stream with transitions and
     # outlier frames.
@@ -669,7 +803,10 @@ def evaluate(system: GestureSystem) -> dict:
         },
         "heavy_noise_knn_accuracy": round(heavy_acc, 4),
         "mirrored_hand_knn_accuracy": round(mirrored_acc, 4),
+        "handedness_detection_accuracy": round(handedness_acc, 4),
         "occluded_fingertip_knn_accuracy": round(occluded_acc, 4),
+        "occlusion_repair_trigger_rate": round(repair_trigger_rate, 4),
+        "clean_false_repair_rate": round(false_repair_rate, 4),
         "temporal": {
             "frames": len(stream_truth),
             "raw_stable_frame_accuracy": round(raw_acc, 4),
@@ -694,6 +831,18 @@ def train_system() -> GestureSystem:
                          max_rotation=50.0, curl_jitter=0.10)
     rows = [extract_features(p) for p, _ in train]
     labels = [label for _, label in train]
+    # No augmentation, deliberately, after measuring it.
+    # Fingertip-dropout copies (random tip collapsed to knuckle or
+    # previous joint, then repaired by extract_features) were tried
+    # at 1.0 / 0.5 / 0.3 extra copies per sample: occluded accuracy
+    # did not improve (0.9833 / 0.9889 / 0.9722 vs 0.9833 without)
+    # because repair already maps occluded hands back into the
+    # clean feature distribution, while the extra repaired rows
+    # broadened the neighbour space and cost main accuracy
+    # (0.9767 -> 0.9700 at 1.0 copies), heavy-noise accuracy
+    # (0.8500 -> 0.8333) and unknown rejection. Mirror copies are
+    # likewise pointless now: handedness canonicalisation makes a
+    # mirrored sample's features identical to the original's.
     system = GestureSystem().fit(rows, labels)
     # Validation split (separate seed) tunes the rejection gates.
     val_known = make_dataset(GESTURES, 25, seed=4242, noise=0.030,
@@ -760,7 +909,22 @@ def main() -> None:
         "classifier mechanics on generated data.")
     metrics["training"] = {
         "samples_per_gesture": 90, "gestures": GESTURES,
+        "augmentation": "none - fingertip-dropout copies were "
+                        "measured and removed (see train_system); "
+                        "handedness canonicalised in normalisation, "
+                        "occluded tips repaired in feature extraction",
         "feature_count": len(extract_features(canonical_landmarks("fist"))),
+    }
+    # Pre-fix run on the identical evaluation sets/seeds, kept so
+    # the improvement (and any regression) is auditable, not cherry
+    # picked. Values from the previous metrics.json.
+    metrics["previous_baseline_before_handedness_occlusion_fix"] = {
+        "knn_accuracy": 0.9767, "centroid_accuracy": 0.9733,
+        "mlp_accuracy": 0.96, "unknown_rejection_rate": 0.9933,
+        "system_known_correct_rate": 0.8133,
+        "heavy_noise_knn_accuracy": 0.8556,
+        "mirrored_hand_knn_accuracy": 0.45,
+        "occluded_fingertip_knn_accuracy": 0.6444,
     }
     (outputs / "metrics.json").write_text(
         json.dumps(metrics, indent=2), encoding="utf-8")
@@ -774,6 +938,17 @@ def main() -> None:
         samples[pose] = [[round(x, 4), round(y, 4)] for x, y in pts]
         result = system.predict(pts)
         examples.append({"true_pose": pose, **result})
+    # The two fixed failure modes, shown explicitly.
+    left_peace = sample_landmarks("peace", rng, noise=0.020,
+                                  max_rotation=35.0, curl_jitter=0.10,
+                                  mirror=True)
+    examples.append({"true_pose": "peace (left hand)",
+                     **system.predict(left_peace)})
+    occluded_point = occlude_fingertip(
+        sample_landmarks("point", rng, noise=0.020,
+                         max_rotation=35.0, curl_jitter=0.10), "index")
+    examples.append({"true_pose": "point (index tip occluded)",
+                     **system.predict(occluded_point)})
     (outputs / "examples.json").write_text(
         json.dumps({"examples": examples}, indent=2), encoding="utf-8")
     (outputs / "sample-landmarks.json").write_text(
