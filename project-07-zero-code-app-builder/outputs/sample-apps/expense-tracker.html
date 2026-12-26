@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker</title>
+<style>
+:root{--primary:#7c3aed;--accent:#ede9fe;--bg:#f8f6fd;--ink:#17202b;
+--card:#ffffff;--line:#d7dee8}
+body.dark{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--line:#334155;
+--accent:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+background:var(--bg);color:var(--ink)}
+header{background:var(--primary);color:#fff;padding:1.2rem}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:.3rem 0 0;opacity:.9}
+main{max-width:960px;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--card);border:1px solid var(--line);
+border-radius:12px;padding:1rem}
+label{display:block;font-weight:600;margin:.6rem 0 .25rem}
+input,select,textarea{width:100%;padding:.55rem;border:1px solid var(--line);
+border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+button{background:var(--primary);color:#fff;border:0;border-radius:8px;
+padding:.55rem 1rem;font:inherit;cursor:pointer;margin:.4rem .4rem 0 0}
+button.secondary{background:var(--accent);color:var(--ink)}
+button.danger{background:#b91c1c}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+.toolbar>div{flex:1 1 180px}
+table{width:100%;border-collapse:collapse;margin-top:.8rem}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line);
+vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:.8rem}
+.stat{background:var(--accent);border-radius:10px;padding:.7rem 1rem;
+min-width:130px}
+.stat b{display:block;font-size:1.3rem}
+.error{color:#b91c1c;min-height:1.2em}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media(max-width:640px){table{font-size:.9rem}th,td{padding:.35rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Expense Tracker</h1>
+<p>Your expenses, stored only in this browser.</p>
+</header>
+<main>
+<section data-feature="stats" aria-label="Statistics"><h2>Summary</h2><div class="stats" id="stats"></div></section>
+<section aria-label="Add or edit">
+<h2>Add expense</h2>
+<form id="record-form" novalidate>
+<label for="field-title">Title *</label><input id="field-title" name="title" type="text" required>
+<label for="field-amount">Amount *</label><input id="field-amount" name="amount" type="number" step="any" min="0" required>
+<label for="field-category">Category *</label><select id="field-category" name="category" required><option value="Food">Food</option><option value="Travel">Travel</option><option value="Bills">Bills</option><option value="Shopping">Shopping</option><option value="Health">Health</option><option value="Other">Other</option></select>
+<label for="field-date">Date *</label><input id="field-date" name="date" type="date" required>
+<label for="field-notes">Notes</label><textarea id="field-notes" name="notes" rows="3"></textarea>
+<p class="error" id="form-error" role="alert"></p>
+<button id="submit" type="submit">Add expense</button>
+<button id="cancel-edit" type="button" class="secondary" hidden>Cancel edit</button>
+</form>
+</section>
+<section aria-label="Records">
+<h2>Your expenses</h2>
+<div class="toolbar">
+<div data-feature="search"><label for="search">Search</label><input id="search" type="search" placeholder="Search expenses"></div>
+<div data-feature="filter"><label for="filter">Filter by category</label><select id="filter" data-field="category"><option value="">All</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Bills">Bills</option><option value="Shopping">Shopping</option><option value="Health">Health</option><option value="Other">Other</option></select></div>
+<div data-feature="sort"><label for="sort">Sort by</label><select id="sort"><option value="">Default order</option><option value="title">Title</option><option value="amount">Amount</option><option value="category">Category</option><option value="date">Date</option><option value="notes">Notes</option></select></div>
+<div data-feature="export"><button id="export" type="button" class="secondary">Export CSV</button></div>
+</div>
+<p id="status" aria-live="polite"></p>
+<p id="empty" hidden>No records match yet.</p>
+<table>
+<thead><tr><th scope="col">Title</th><th scope="col">Amount</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col">Notes</th><th scope="col">Actions</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</section>
+</main>
+<script>
+"use strict";
+const SCHEMA = {"status": "ok", "prompt": "Build a purple expense tracker with search, filter, stats and export to CSV", "title": "Expense Tracker", "template": "expense", "entity": "expense", "entity_plural": "expenses", "fields": [{"name": "title", "label": "Title", "type": "text", "required": true}, {"name": "amount", "label": "Amount", "type": "number", "required": true}, {"name": "category", "label": "Category", "type": "select", "required": true, "options": ["Food", "Travel", "Bills", "Shopping", "Health", "Other"]}, {"name": "date", "label": "Date", "type": "date", "required": true}, {"name": "notes", "label": "Notes", "type": "textarea", "required": false}], "features": ["crud", "search", "filter", "sort", "stats", "export"], "theme": "purple", "storage_key": "zero-code-expense-tracker"};
+const KEY = SCHEMA.storage_key;
+let records = load();
+let editingId = null;
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { /* corrupted storage falls through to seed */ }
+  return seed();
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(records)); }
+function seed() {
+  const row = {};
+  SCHEMA.fields.forEach(function (f, i) {
+    if (f.type === "number") row[f.name] = (i + 1) * 10;
+    else if (f.type === "date") row[f.name] = "2026-12-26";
+    else if (f.type === "checkbox") row[f.name] = false;
+    else if (f.type === "select") row[f.name] = f.options[0];
+    else if (f.type === "email") row[f.name] = "sample@example.com";
+    else row[f.name] = "Sample " + f.label.toLowerCase();
+  });
+  row.id = "seed-1";
+  return [row];
+}
+function el(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function displayValue(field, value) {
+  if (field.type === "checkbox") return value ? "Yes" : "No";
+  if (value === undefined || value === null || value === "") return "-";
+  return String(value);
+}
+function visibleRecords() {
+  let rows = records.slice();
+  const search = document.getElementById("search");
+  if (search && search.value) {
+    const q = search.value.toLowerCase();
+    rows = rows.filter(function (r) {
+      return SCHEMA.fields.some(function (f) {
+        return displayValue(f, r[f.name]).toLowerCase().includes(q);
+      });
+    });
+  }
+  const filter = document.getElementById("filter");
+  if (filter && filter.value) {
+    rows = rows.filter(function (r) {
+      return String(r[filter.dataset.field]) === filter.value;
+    });
+  }
+  const sort = document.getElementById("sort");
+  if (sort && sort.value) {
+    const field = SCHEMA.fields.find(function (f) {
+      return f.name === sort.value;
+    });
+    rows.sort(function (a, b) {
+      const av = a[sort.value], bv = b[sort.value];
+      if (field && field.type === "number") return (av || 0) - (bv || 0);
+      return String(av || "").localeCompare(String(bv || ""));
+    });
+  }
+  return rows;
+}
+function renderStats() {
+  const box = document.getElementById("stats");
+  if (!box) return;
+  box.replaceChildren();
+  const count = el("div"); count.className = "stat";
+  count.append(el("b", String(records.length)),
+               el("span", "Total " + SCHEMA.entity_plural));
+  box.append(count);
+  SCHEMA.fields.filter(function (f) { return f.type === "number"; })
+    .forEach(function (f) {
+      const total = records.reduce(function (sum, r) {
+        return sum + (Number(r[f.name]) || 0);
+      }, 0);
+      const card = el("div"); card.className = "stat";
+      card.append(el("b", String(Math.round(total * 100) / 100)),
+                  el("span", "Total " + f.label.toLowerCase()));
+      box.append(card);
+    });
+}
+function render() {
+  renderStats();
+  const tbody = document.getElementById("rows");
+  tbody.replaceChildren();
+  const rows = visibleRecords();
+  document.getElementById("empty").hidden = rows.length > 0;
+  rows.forEach(function (record) {
+    const tr = el("tr");
+    SCHEMA.fields.forEach(function (f) {
+      tr.append(el("td", displayValue(f, record[f.name])));
+    });
+    const actions = el("td");
+    const edit = el("button", "Edit");
+    edit.className = "secondary";
+    edit.setAttribute("aria-label", "Edit record");
+    edit.addEventListener("click", function () { startEdit(record); });
+    const del = el("button", "Delete");
+    del.className = "danger";
+    del.setAttribute("aria-label", "Delete record");
+    del.addEventListener("click", function () {
+      records = records.filter(function (r) { return r.id !== record.id; });
+      save(); render(); announce("Record deleted.");
+    });
+    actions.append(edit, del);
+    tr.append(actions);
+    tbody.append(tr);
+  });
+}
+function announce(message) {
+  document.getElementById("status").textContent = message;
+}
+function startEdit(record) {
+  editingId = record.id;
+  SCHEMA.fields.forEach(function (f) {
+    const input = document.getElementById("field-" + f.name);
+    if (f.type === "checkbox") input.checked = Boolean(record[f.name]);
+    else input.value = record[f.name] === undefined ? "" : record[f.name];
+  });
+  document.getElementById("submit").textContent = "Save changes";
+  document.getElementById("cancel-edit").hidden = false;
+  announce("Editing record. Change the fields and save.");
+}
+function resetForm() {
+  editingId = null;
+  document.getElementById("record-form").reset();
+  document.getElementById("submit").textContent =
+    "Add " + SCHEMA.entity;
+  document.getElementById("cancel-edit").hidden = true;
+}
+function readForm() {
+  const record = {};
+  const errors = [];
+  SCHEMA.fields.forEach(function (f) {
+    const input = document.getElementById("field-" + f.name);
+    let value = f.type === "checkbox" ? input.checked : input.value.trim();
+    if (f.required && (value === "" || value === undefined)) {
+      errors.push(f.label + " is required.");
+    }
+    if (f.type === "number" && value !== "") {
+      value = Number(value);
+      if (Number.isNaN(value)) errors.push(f.label + " must be a number.");
+      if (value < 0) errors.push(f.label + " cannot be negative.");
+    }
+    if (f.type === "email" && value &&
+        !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+      errors.push(f.label + " must be a valid email address.");
+    }
+    record[f.name] = value;
+  });
+  return { record: record, errors: errors };
+}
+document.getElementById("record-form")
+  .addEventListener("submit", function (event) {
+    event.preventDefault();
+    const result = readForm();
+    const errorBox = document.getElementById("form-error");
+    if (result.errors.length) {
+      errorBox.textContent = result.errors.join(" ");
+      return;
+    }
+    errorBox.textContent = "";
+    if (editingId) {
+      result.record.id = editingId;
+      records = records.map(function (r) {
+        return r.id === editingId ? result.record : r;
+      });
+      announce("Record updated.");
+    } else {
+      result.record.id = "r" + Date.now() + "-" +
+        Math.floor(Math.random() * 100000);
+      records.push(result.record);
+      announce("Record added.");
+    }
+    save(); resetForm(); render();
+  });
+document.getElementById("cancel-edit")
+  .addEventListener("click", function () {
+    resetForm(); announce("Edit cancelled.");
+  });
+["search", "filter", "sort"].forEach(function (id) {
+  const node = document.getElementById(id);
+  if (node) node.addEventListener("input", render);
+});
+const exportBtn = document.getElementById("export");
+if (exportBtn) exportBtn.addEventListener("click", function () {
+  const esc = function (v) {
+    return '"' + String(v === undefined ? "" : v).replace(/"/g, '""') + '"';
+  };
+  const lines = [SCHEMA.fields.map(function (f) {
+    return esc(f.label);
+  }).join(",")];
+  records.forEach(function (r) {
+    lines.push(SCHEMA.fields.map(function (f) {
+      return esc(displayValue(f, r[f.name]));
+    }).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = SCHEMA.storage_key + ".csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  announce("CSV exported.");
+});
+const themeBtn = document.getElementById("theme-toggle");
+if (themeBtn) themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+});
+if (SCHEMA.theme === "dark") document.body.classList.add("dark");
+render();
+</script>
+</body>
+</html>
