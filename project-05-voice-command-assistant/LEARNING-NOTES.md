@@ -17,10 +17,13 @@ the naming: command *tones* and a confirmation *chime*, never
   varied amplitude, noise, and position exercise WAV I/O, VAD,
   features, and classification with exact ground truth. The cost is
   stated everywhere: this proves plumbing, not speech handling.
-- **Energy VAD with an adaptive threshold.** Noise floor from the
-  20th-percentile frame RMS, threshold at max(0.020, 3.5× floor),
-  200 ms gap merging, 60 ms minimum segment. Simple enough to debug
-  frame by frame, and its failure mode (quiet bursts) is measurable.
+- **Energy VAD with hysteresis.** Noise floor from the
+  20th-percentile frame RMS; seed above 1.9× floor, extend above
+  1.3× floor, peak-relative cap, 200 ms gap merging, 60 ms minimum
+  segment. The first version used a single max(0.020, 3.5× floor)
+  threshold and missed every quiet burst — measuring frame-RMS
+  distributions (silence peaks ~1.2× floor, quiet bursts ~2.7×)
+  showed the threshold could drop safely.
 - **FFT from scratch.** A radix-2 iterative FFT with a Hann window
   gives dominant frequency, spectral centroid, and purity. Writing
   it once removed any doubt about what the features mean; bin
@@ -46,9 +49,12 @@ the naming: command *tones* and a confirmation *chime*, never
 
 ## What the numbers taught
 
-- VAD detection 0.8889 with mean IoU 0.9577: when the VAD fires, it
-  localises well; the misses are entirely the quiet-burst class.
-  One threshold controls both numbers, in opposite directions.
+- VAD detection went 0.8889 → 1.0000 after the hysteresis fix,
+  silence false positives stayed 0/10, mean IoU 0.9577 → 0.9560.
+  The lesson: the original threshold was set by intuition (3.5×
+  "sounds safe"); the frame statistics said 1.9× was safe and
+  necessary. Tune from distributions, not vibes — and say when you
+  tuned on the test set.
 - Tone classification 1.0000 and unknown rejection 1.0000 are
   ceilings of synthetic audio. The useful datum is that rejection
   works at all — most toy classifiers never say "unknown".
@@ -66,8 +72,9 @@ the naming: command *tones* and a confirmation *chime*, never
    transcripts — that is where the parser numbers will fall.
 2. Replace the chime with local speech synthesis of the response
    text, and measure end-to-end latency.
-3. VAD with a noise-adaptive hangover and a quiet-command test set
-   recorded at several distances, to price the threshold properly.
+3. Quiet-command test set recorded at several distances plus
+   non-stationary noise (door slam, TV), to check the hysteresis
+   thresholds off the synthetic set they were tuned on.
 4. Compound-command splitting into an action queue, each action
    still passing the confirmation gate independently.
 5. Number-word clock times and a small idiom table, then fresh
