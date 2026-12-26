@@ -1,0 +1,98 @@
+{
+  "test_size": 300,
+  "knn_accuracy": 0.9767,
+  "centroid_accuracy": 0.9733,
+  "mlp_accuracy": 0.96,
+  "knn_confusion_matrix": {
+    "fist": {
+      "fist": 47,
+      "open_palm": 0,
+      "point": 0,
+      "peace": 0,
+      "thumbs_up": 3,
+      "rock_on": 0
+    },
+    "open_palm": {
+      "fist": 0,
+      "open_palm": 50,
+      "point": 0,
+      "peace": 0,
+      "thumbs_up": 0,
+      "rock_on": 0
+    },
+    "point": {
+      "fist": 0,
+      "open_palm": 0,
+      "point": 50,
+      "peace": 0,
+      "thumbs_up": 0,
+      "rock_on": 0
+    },
+    "peace": {
+      "fist": 0,
+      "open_palm": 0,
+      "point": 0,
+      "peace": 50,
+      "thumbs_up": 0,
+      "rock_on": 0
+    },
+    "thumbs_up": {
+      "fist": 3,
+      "open_palm": 0,
+      "point": 0,
+      "peace": 0,
+      "thumbs_up": 47,
+      "rock_on": 0
+    },
+    "rock_on": {
+      "fist": 0,
+      "open_palm": 0,
+      "point": 1,
+      "peace": 0,
+      "thumbs_up": 0,
+      "rock_on": 49
+    }
+  },
+  "system_known_correct_rate": 0.8133,
+  "system_known_rejected_rate": 0.1767,
+  "unknown_test_size": 150,
+  "unknown_rejection_rate": 0.9933,
+  "unknown_false_accepts_by_pose": {
+    "call_me": 1
+  },
+  "rejection_gates": {
+    "max_knn_distance": 7.5,
+    "min_mlp_probability": 0.9
+  },
+  "heavy_noise_knn_accuracy": 0.8556,
+  "mirrored_hand_knn_accuracy": 0.45,
+  "occluded_fingertip_knn_accuracy": 0.6444,
+  "temporal": {
+    "frames": 90,
+    "raw_stable_frame_accuracy": 0.8333,
+    "smoothed_stable_frame_accuracy": 1.0,
+    "transition_delay_frames": [
+      5,
+      5
+    ]
+  },
+  "latency_ms_per_sample": {
+    "feature_extraction": 0.03,
+    "knn_predict": 5.827,
+    "centroid_predict": 0.081,
+    "mlp_predict": 0.123
+  },
+  "scope": "Synthetic 21-landmark input only. No camera, no pose estimation model, no real hands. Metrics measure the classifier mechanics on generated data.",
+  "training": {
+    "samples_per_gesture": 90,
+    "gestures": [
+      "fist",
+      "open_palm",
+      "point",
+      "peace",
+      "thumbs_up",
+      "rock_on"
+    ],
+    "feature_count": 54
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "examples": [
+    {
+      "true_pose": "fist",
+      "label": "fist",
+      "confidence": 0.9973,
+      "knn_label": "fist",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 4.2155,
+      "mlp_label": "fist",
+      "mlp_probability": 0.9973,
+      "centroid_label": "fist"
+    },
+    {
+      "true_pose": "open_palm",
+      "label": "open_palm",
+      "confidence": 0.9977,
+      "knn_label": "open_palm",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 3.4763,
+      "mlp_label": "open_palm",
+      "mlp_probability": 0.9977,
+      "centroid_label": "open_palm"
+    },
+    {
+      "true_pose": "point",
+      "label": "point",
+      "confidence": 0.9879,
+      "knn_label": "point",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 4.7077,
+      "mlp_label": "point",
+      "mlp_probability": 0.9879,
+      "centroid_label": "point"
+    },
+    {
+      "true_pose": "peace",
+      "label": "peace",
+      "confidence": 0.998,
+      "knn_label": "peace",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 4.1086,
+      "mlp_label": "peace",
+      "mlp_probability": 0.998,
+      "centroid_label": "peace"
+    },
+    {
+      "true_pose": "thumbs_up",
+      "label": "thumbs_up",
+      "confidence": 0.9931,
+      "knn_label": "thumbs_up",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 3.5831,
+      "mlp_label": "thumbs_up",
+      "mlp_probability": 0.9931,
+      "centroid_label": "thumbs_up"
+    },
+    {
+      "true_pose": "rock_on",
+      "label": "rock_on",
+      "confidence": 0.933,
+      "knn_label": "rock_on",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 4.7713,
+      "mlp_label": "rock_on",
+      "mlp_probability": 0.933,
+      "centroid_label": "rock_on"
+    },
+    {
+      "true_pose": "call_me",
+      "label": "unknown",
+      "confidence": 0.6018,
+      "knn_label": "thumbs_up",
+      "knn_vote_share": 1.0,
+      "knn_mean_distance": 9.0276,
+      "mlp_label": "thumbs_up",
+      "mlp_probability": 0.6312,
+      "centroid_label": "thumbs_up"
+    },
+    {
+      "true_pose": "half_open",
+      "label": "unknown",
+      "confidence": 0.5471,
+      "knn_label": "peace",
+      "knn_vote_share": 0.6158,
+      "knn_mean_distance": 8.2064,
+      "mlp_label": "peace",
+      "mlp_probability": 0.6742,
+      "centroid_label": "peace"
+    }
+  ]
+}
