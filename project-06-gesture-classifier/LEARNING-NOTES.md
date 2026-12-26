@@ -19,12 +19,35 @@ nearest-centroid classifier reaches 0.9733. Features then describe
 shape, not position: finger straightness (tip-to-base over total
 length), joint-angle cosines, fingertip spread. When features
 carry the geometry, the classifier can stay small — the MLP
-(0.9600) actually loses to kNN (0.9767) and centroid (0.9733)
+(0.9567) actually loses to kNN (0.9767) and centroid (0.9733)
 because there is little boundary left to learn.
 
-What normalisation does not remove is handedness. A mirrored hand
-is a different shape in feature space, and the score says so:
-0.4500. Invariances you do not build in are failure modes you ship.
+What normalisation originally did not remove was handedness: a
+mirrored hand scored 0.4500. Invariances you do not build in are
+failure modes you ship. The fix is one more normalisation step —
+after rotating the palm upright, knuckle-row order reveals
+handedness (thumb/index knuckles sit left of the pinky knuckle in
+the canonical hand; knuckles barely move when fingers curl, and
+an occluded fingertip cannot flip the verdict), and a left hand
+is mirrored into the canonical frame. Mirrored accuracy
+0.4500 → 0.9889, detection 1.0000, main accuracy unchanged. The
+honest cost: handedness information is erased, which is right
+for these gestures and wrong for sign language.
+
+Occlusion got the same interface-level treatment. A fingertip
+collapsed onto its knuckle (0.6444 originally) is geometrically
+implausible — no real finger folds its tip onto its own base
+joint — so repair detects implausible tips in palm-length units
+and imputes by extrapolating joint curl: rotate the last segment
+direction by the previous joint's bend. Straight stays straight,
+curled keeps curling. Occluded accuracy 0.6444 → 0.9833, clean
+false-repair 2.0%. Two dead ends measured on the way: a
+ratio-only detector false-fired on 12% of clean samples (jitter
+on short segments), and fingertip-dropout augmentation did not
+help once repair existed — it broadened the neighbour space and
+cost main/heavy-noise/unknown numbers, so it was removed. Fix
+the representation first; augmentation cannot beat a repair that
+already maps the failure back into the clean distribution.
 
 ## Unknown is a first-class answer
 
@@ -57,8 +80,8 @@ constraint is reachable, and make the fallback loud, not loose.
 The generator and classifier share assumptions: same finger
 proportions, Gaussian jitter, no depth. Test conditions were made
 harder than training (noise σ 0.015 → 0.030, rotation ±50° →
-±80°) and stress subsets probe specific weaknesses (mirror 0.4500,
-occluded fingertip 0.6444, heavy noise 0.8556), but none of this
+±80°) and stress subsets probe specific weaknesses (mirror 0.9889 after canonicalisation,
+occluded fingertip 0.9833 after repair, heavy noise 0.8500), but none of this
 estimates real-hand accuracy. The confusion that does appear —
 fist ↔ thumbs_up, differing only in the thumb — is the kind of
 signal synthetic evaluation is actually good for: it shows where
@@ -66,11 +89,12 @@ the representation is thin.
 
 ## What I would do next, in order
 
-1. Mirror augmentation (or a handedness input) — cheapest fix for
-   the worst number.
-2. Per-landmark confidence weighting, so an occluded fingertip
-   counts less instead of poisoning straightness features.
-3. Collect a small real landmark set through an actual tracker
-   and re-measure; expect the ranking of classifiers to change.
-4. Only then consider motion gestures, which need sequence
+1. Collect a small real landmark set through an actual tracker
+   and re-measure; expect the ranking of classifiers to change,
+   and check whether real occlusion looks like tip-collapse or
+   plausible hallucination (the latter defeats geometric repair).
+2. Per-landmark confidence weighting from the tracker, so a
+   low-confidence tip is repaired or down-weighted before the
+   geometric detector has to guess.
+3. Only then consider motion gestures, which need sequence
    features, not label smoothing.

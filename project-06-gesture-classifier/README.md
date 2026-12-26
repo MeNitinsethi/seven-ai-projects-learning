@@ -11,7 +11,10 @@ APIs, no network, no real hands anywhere.
 
 ```text
 21 landmarks -> normalise (centre on wrist, scale by palm length,
-                rotate palm axis upright)
+                rotate palm axis upright, mirror a left hand into
+                the canonical right-hand frame)
+             -> repair occluded fingertips (implausible tip
+                detected, imputed by extrapolating joint curl)
              -> 54 geometric features (normalised MCP/tip points,
                 finger straightness, joint-angle cosines, fingertip
                 distances, thumb-to-knuckle distances)
@@ -53,6 +56,8 @@ thumbs_up    -> thumbs_up    (confidence 0.9931)
 rock_on      -> rock_on      (confidence 0.933)
 call_me      -> unknown      (confidence 0.6018)
 half_open    -> unknown      (confidence 0.5471)
+peace (left hand)          -> peace   (confidence 0.9982)
+point (index tip occluded) -> point   (confidence 0.996)
 ```
 
 ## Evaluation (measured, not claimed)
@@ -68,16 +73,18 @@ never on the test set.
 |---|---|
 | kNN (k=5) accuracy, forced choice | **0.9767** (293/300) |
 | Nearest-centroid accuracy | **0.9733** (292/300) |
-| MLP accuracy (20 hidden units, from scratch) | **0.9600** (288/300) |
+| MLP accuracy (20 hidden units, from scratch) | **0.9567** (287/300) |
 | System known-gesture correct (with rejection) | **0.8133** |
 | System known-gesture rejected as unknown | **0.1767** |
 | Unknown-pose rejection | **0.9933** (149/150) |
-| Heavy noise σ=0.060, kNN | **0.8556** |
-| Mirrored (left) hand, kNN | **0.4500** |
-| One fingertip occluded, kNN | **0.6444** |
+| Heavy noise σ=0.060, kNN | **0.8500** |
+| Mirrored (left) hand, kNN | **0.9889** (was 0.4500 before the fix) |
+| Handedness detection (right vs left) | **1.0000** (480/480) |
+| One fingertip occluded, kNN | **0.9833** (was 0.6444 before the fix) |
+| Occlusion repair trigger / clean false-repair | **1.0000 / 0.0200** |
 | Temporal: raw → smoothed stable-frame accuracy | **0.8333 → 1.0000** |
 | Temporal transition delay | **5 frames** (both changes) |
-| Latency/sample: features / kNN / centroid / MLP | ~0.03 / ~5 / ~0.08 / ~0.12 ms |
+| Latency/sample: features / kNN / centroid / MLP | ~0.04 / ~4.3 / ~0.05 / ~0.10 ms |
 
 Latency is machine-dependent; `outputs/metrics.json` holds the
 exact numbers from the last demo run. kNN is the slowest predictor
@@ -96,17 +103,47 @@ that do not match the parametric model at all.
 
 ## What failed
 
-- **The left hand breaks it.** Mirrored landmarks score **0.4500**:
-  normalisation removes translation, scale, and rotation, but not
-  handedness, and training only ever saw a right hand. The fix is
-  known — mirror augmentation in training, or a handedness flag
-  from the tracker — and deliberately not applied, so the failure
-  stays measured instead of hidden.
-- **Occlusion is brutal.** Collapsing one fingertip onto its
-  knuckle (a finger hidden behind the palm) drops kNN to
-  **0.6444**. The features trust every landmark equally; nothing
-  down-weights a point the tracker itself is unsure about, because
-  synthetic landmarks carry no per-point confidence.
+- **The left hand broke it; now it does not.** Mirrored landmarks
+  originally scored **0.4500**: normalisation removed translation,
+  scale, and rotation, but not handedness. The fix is
+  canonicalisation inside normalisation: once the palm axis is
+  upright, the knuckle-row order (thumb/index knuckles left of the
+  pinky knuckle in the canonical hand) reveals handedness —
+  knuckles, not fingertips, so curl and occlusion cannot flip the
+  verdict — and a left hand is mirrored into the canonical frame.
+  Mirrored accuracy is now **0.9889**, handedness detection
+  **1.0000** on 480 samples, and main-test kNN accuracy is
+  unchanged (0.9767). Trade-off, stated plainly: this erases
+  handedness as information. Correct for these six gestures,
+  wrong for sign language, where which hand and its orientation
+  carry meaning. A tracker that already mirrors selfie view also
+  flips the right/left label, though canonicalisation itself is
+  unaffected.
+- **Occlusion was brutal; repair mostly fixes it.** Collapsing one
+  fingertip onto its knuckle originally dropped kNN to
+  **0.6444**. Now a fingertip is repaired when it is geometrically
+  implausible in palm-length units — tip on its own knuckle
+  (tip-to-base < 0.12; even a curled pinky keeps ~0.23), near-zero
+  distal segment (< 0.025), or distal/middle ratio > 2.4 — and
+  imputed by extrapolating the finger's curl (the direction
+  rotates by the previous joint's bend, at typical distal
+  length), so a curled finger is not straightened by the repair.
+  Occluded accuracy is now **0.9833**, repair fires on 100% of
+  occluded samples and false-fires on 2.0% of clean ones (25% at
+  heavy noise σ=0.060, where short segments jitter into
+  implausibility honestly). Two measured dead ends are documented
+  rather than hidden: a ratio-only detector (> 1.6 or < 0.3)
+  false-fired on 12% of clean samples and cost main accuracy, and
+  fingertip-dropout training augmentation (1.0/0.5/0.3 extra
+  copies per sample) did not improve occluded accuracy — repair
+  already maps occluded hands into the clean distribution — while
+  broadening the neighbour space cost main accuracy
+  (0.9767 → 0.9700), heavy-noise accuracy, and unknown rejection.
+  Augmentation was removed; the numbers stay in the code comments.
+  Remaining cost of the fix overall: MLP 0.9600 → 0.9567 and
+  heavy-noise kNN 0.8556 → 0.8500, one sample each; unknown
+  rejection (0.9933) and system known-correct rate (0.8133) are
+  unchanged.
 - **Unknown rejection is bought with known rejections.** The gates
   (kNN distance ≤ 7.5, MLP probability ≥ 0.9, classifiers must
   agree) reject 149/150 unknown poses but also throw away 17.7%
@@ -122,14 +159,14 @@ that do not match the parametric model at all.
   poses. It now maximises the balanced score (mean of
   known-correct and unknown-rejection) on validation. An objective
   your system cannot satisfy does not fail loudly; it fails open.
-- **The MLP earns nothing here.** 0.9600 vs kNN 0.9767 and
+- **The MLP earns nothing here.** 0.9567 vs kNN 0.9767 and
   centroid 0.9733: with well-engineered geometric features on
   540 samples, the decision boundaries are already simple, and the
   extra capacity mostly fits generator quirks. It still earns its
   place in the system — its probability is the rejection gate —
   but as a classifier it is the weakest of the three.
 - **Heavy landmark noise degrades gracefully, then not.**
-  σ=0.030 → 0.9767, σ=0.060 → 0.8556. There is no noise model in
+  σ=0.030 → 0.9767, σ=0.060 → 0.8500. There is no noise model in
   the features; straightness and joint angles amplify jitter on
   short segments (the pinky first).
 
@@ -139,8 +176,10 @@ that do not match the parametric model at all.
   version needs a hand tracker in front of this exact interface;
   its landmark error distribution — not Gaussian jitter — would
   decide real accuracy, and it is entirely unmeasured here.
-- The synthetic hand is one invented right hand with plausible
-  proportions. Hand size/shape variation, jewellery, sleeves,
+  Occlusion here is a tip collapsed to knuckle/joint; a tracker
+  that hallucinates a plausible-but-wrong tip defeats the repair.
+- The synthetic hand is one invented hand with plausible
+  proportions, mirrored for left-hand samples. Hand size/shape variation, jewellery, sleeves,
   skin-tone-dependent tracker bias, and two-hand gestures are all
   absent.
 - 2D landmarks only. Gestures that differ mainly in depth
@@ -169,6 +208,10 @@ that do not match the parametric model at all.
   ~0.08 ms; MLP weakest here but provides the probability the
   rejection gate needs. On a phone at 30 fps, centroid + distance
   gate is the honest engineering choice.
-- *What breaks first on real hands?* Handedness (0.4500 mirrored),
-  then occluded fingertips (0.6444), then tracker noise on short
-  segments. All three are data/interface fixes, not bigger models.
+- *What breaks first on real hands?* Originally handedness
+  (0.4500 mirrored) and occluded fingertips (0.6444); both are now
+  fixed at the interface — handedness canonicalisation (0.9889)
+  and curl-extrapolating tip repair (0.9833) — not with a bigger
+  model. What remains is tracker noise on short segments and
+  occlusion shapes the repair does not model (a tip placed
+  plausibly but wrongly is undetectable geometrically).
