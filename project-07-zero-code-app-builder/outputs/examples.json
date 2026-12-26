@@ -1,0 +1,431 @@
+{
+  "labelled_rows": [
+    {
+      "prompt": "Build an expense tracker with search and export to CSV",
+      "template": "expense",
+      "expected_template": "expense",
+      "features": [
+        "export",
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "I need a purple habit tracker with stats",
+      "template": "habit",
+      "expected_template": "habit",
+      "features": [
+        "filter",
+        "search",
+        "stats"
+      ],
+      "theme": "purple"
+    },
+    {
+      "prompt": "Create an inventory app for my shop stock with filter and sort",
+      "template": "inventory",
+      "expected_template": "inventory",
+      "features": [
+        "export",
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Make a notes app with search",
+      "template": "notes",
+      "expected_template": "notes",
+      "features": [
+        "filter",
+        "search",
+        "sort"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Build a task tracker with a dashboard",
+      "template": "task",
+      "expected_template": "task",
+      "features": [
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Workout log app with export",
+      "template": "workout",
+      "expected_template": "workout",
+      "features": [
+        "export",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "A reading list for my books, green theme",
+      "template": "book",
+      "expected_template": "book",
+      "features": [
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "green"
+    },
+    {
+      "prompt": "Contact book with search and CSV download",
+      "template": "contact",
+      "expected_template": "contact",
+      "features": [
+        "export",
+        "search",
+        "sort"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Recipe box with filter by difficulty",
+      "template": "recipe",
+      "expected_template": "recipe",
+      "features": [
+        "filter",
+        "search",
+        "sort"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Job application tracker with stats and export",
+      "template": "job",
+      "expected_template": "job",
+      "features": [
+        "export",
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Plant care tracker for my garden watering",
+      "template": "plant",
+      "expected_template": "plant",
+      "features": [
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Subscription tracker showing totals",
+      "template": "subscription",
+      "expected_template": "subscription",
+      "features": [
+        "export",
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Expense tracker, orange, with dark mode",
+      "template": "expense",
+      "expected_template": "expense",
+      "features": [
+        "dark_mode",
+        "export",
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "orange"
+    },
+    {
+      "prompt": "Habit tracker with search and sort",
+      "template": "habit",
+      "expected_template": "habit",
+      "features": [
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Inventory manager, teal theme, no export",
+      "template": "inventory",
+      "expected_template": "inventory",
+      "features": [
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "teal"
+    },
+    {
+      "prompt": "Notes journal with sort",
+      "template": "notes",
+      "expected_template": "notes",
+      "features": [
+        "filter",
+        "search",
+        "sort"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Todo checklist app with filter by status",
+      "template": "task",
+      "expected_template": "task",
+      "features": [
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Gym exercise log with statistics",
+      "template": "workout",
+      "expected_template": "workout",
+      "features": [
+        "export",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Library app to track novels I read",
+      "template": "book",
+      "expected_template": "book",
+      "features": [
+        "filter",
+        "search",
+        "sort",
+        "stats"
+      ],
+      "theme": "blue"
+    },
+    {
+      "prompt": "Meal planner for recipes with search",
+      "template": "recipe",
+      "expected_template": "recipe",
+      "features": [
+        "filter",
+        "search",
+        "sort"
+      ],
+      "theme": "blue"
+    }
+  ],
+  "unsupported_example": {
+    "status": "unsupported",
+    "prompt": "Build an expense tracker with user login and accounts",
+    "unsupported": [
+      "accounts / login"
+    ],
+    "message": "This builder makes single-user apps that store data in your browser (localStorage). It cannot honestly provide: accounts / login. Those need a server, accounts, or a payment provider. Remove that requirement and the local version can be built."
+  },
+  "vague_example": {
+    "status": "needs_clarification",
+    "prompt": "Make an app",
+    "questions": [
+      "What should the app track? (expenses, habits, inventory, notes, tasks, books, workouts...)",
+      "Which fields should each record have?",
+      "Do you need search, filter, sort, stats, or CSV export?"
+    ]
+  },
+  "sample_schemas": {
+    "expense-tracker.html": {
+      "status": "ok",
+      "prompt": "Build a purple expense tracker with search, filter, stats and export to CSV",
+      "title": "Expense Tracker",
+      "template": "expense",
+      "entity": "expense",
+      "entity_plural": "expenses",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Food",
+            "Travel",
+            "Bills",
+            "Shopping",
+            "Health",
+            "Other"
+          ]
+        },
+        {
+          "name": "date",
+          "label": "Date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "notes",
+          "label": "Notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "features": [
+        "crud",
+        "search",
+        "filter",
+        "sort",
+        "stats",
+        "export"
+      ],
+      "theme": "purple",
+      "storage_key": "zero-code-expense-tracker"
+    },
+    "habit-tracker.html": {
+      "status": "ok",
+      "prompt": "Create a green habit tracker with stats and dark mode",
+      "title": "Habit Tracker",
+      "template": "habit",
+      "entity": "habit",
+      "entity_plural": "habits",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Habit name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "frequency",
+          "label": "Frequency",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Daily",
+            "Weekdays",
+            "Weekly"
+          ]
+        },
+        {
+          "name": "target",
+          "label": "Target per week",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "done_today",
+          "label": "Done today",
+          "type": "checkbox",
+          "required": false
+        },
+        {
+          "name": "notes",
+          "label": "Notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "features": [
+        "crud",
+        "search",
+        "filter",
+        "stats",
+        "dark_mode"
+      ],
+      "theme": "green",
+      "storage_key": "zero-code-habit-tracker"
+    },
+    "inventory-manager.html": {
+      "status": "ok",
+      "prompt": "Inventory manager for shop stock with search, sort and export",
+      "title": "Inventory Manager",
+      "template": "inventory",
+      "entity": "item",
+      "entity_plural": "items",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Item name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "label": "Quantity",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "price",
+          "label": "Unit price",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "select",
+          "required": false,
+          "options": [
+            "General",
+            "Electronics",
+            "Furniture",
+            "Consumables",
+            "Other"
+          ]
+        },
+        {
+          "name": "location",
+          "label": "Location",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "features": [
+        "crud",
+        "search",
+        "filter",
+        "sort",
+        "stats",
+        "export"
+      ],
+      "theme": "blue",
+      "storage_key": "zero-code-inventory-manager"
+    }
+  }
+}

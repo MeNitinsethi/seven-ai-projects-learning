@@ -1,0 +1,92 @@
+{
+  "hard_probe_accuracy": 0.8333,
+  "hard_probes": [
+    {
+      "prompt": "Book club budget tracker for our monthly spending",
+      "expected": "expense",
+      "got": "expense"
+    },
+    {
+      "prompt": "Track my water intake every day",
+      "expected": "habit",
+      "got": "tracker"
+    },
+    {
+      "prompt": "App for clinic patient appointments and visits",
+      "expected": "tracker",
+      "got": "tracker"
+    },
+    {
+      "prompt": "Log my fishing trips with locations and catches",
+      "expected": "tracker",
+      "got": "tracker"
+    },
+    {
+      "prompt": "Manage my rental properties and tenants",
+      "expected": "tracker",
+      "got": "tracker"
+    },
+    {
+      "prompt": "Keep a list of wines I have tasted with ratings",
+      "expected": "tracker",
+      "got": "tracker"
+    }
+  ],
+  "labelled_prompts": 20,
+  "template_accuracy": 1.0,
+  "theme_accuracy": 1.0,
+  "feature_extra_precision": 1.0,
+  "feature_extra_recall": 1.0,
+  "unsupported_refusal": "5/5",
+  "vague_clarification": "3/3",
+  "security_checks": {
+    "script_title_escaped": true,
+    "no_innerhtml_in_generated_js": true,
+    "schema_json_escaped": true
+  },
+  "sample_html_checks": {
+    "expense-tracker.html": {
+      "doctype": true,
+      "title_escaped": true,
+      "no_external_resources": true,
+      "no_innerhtml": true,
+      "uses_textcontent": true,
+      "local_storage": true,
+      "labels_for_all_fields": true,
+      "aria_live_status": true,
+      "features_present": true,
+      "crud_present": true
+    },
+    "habit-tracker.html": {
+      "doctype": true,
+      "title_escaped": true,
+      "no_external_resources": true,
+      "no_innerhtml": true,
+      "uses_textcontent": true,
+      "local_storage": true,
+      "labels_for_all_fields": true,
+      "aria_live_status": true,
+      "features_present": true,
+      "crud_present": true
+    },
+    "inventory-manager.html": {
+      "doctype": true,
+      "title_escaped": true,
+      "no_external_resources": true,
+      "no_innerhtml": true,
+      "uses_textcontent": true,
+      "local_storage": true,
+      "labels_for_all_fields": true,
+      "aria_live_status": true,
+      "features_present": true,
+      "crud_present": true
+    }
+  },
+  "sample_html_all_pass": true,
+  "failures": [
+    "Keyword routing: 'library app to track novels' relies on template keywords; a prompt about a 'book club budget' would route to expense or book depending on keyword length, not intent.",
+    "Custom-field parsing only understands 'with fields a, b, c' lists; fields described in prose are ignored and template defaults are used instead.",
+    "Generated apps are single-user and single-browser: clearing site data deletes records, and there is no backup except manual CSV export.",
+    "No charts: 'stats' is totals and counts, not graphs, despite the word dashboard in prompts."
+  ]
+}
