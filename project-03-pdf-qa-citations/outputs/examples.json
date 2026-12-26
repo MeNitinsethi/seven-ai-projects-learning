@@ -1,0 +1,278 @@
+{
+  "extracted_page_1": "Northwind Community Library - Operations Handbook 2027\nChapter 1: Membership and Access\nThe Northwind Community Library serves residents of the Northwind\ndistrict and neighbouring villages. Membership is free for every\nresident aged five years or older. Children under twelve must be\nregistered by a parent or guardian who accepts responsibility for\nborrowed items. A membership card is issued at the front desk\nafter staff check one proof of address. Replacement cards cost\n2 dollars and are printed while the member waits. Members may\nupdate their address or phone number at the desk or through the\nlibrary website. Visitor passes allow one day of reading-room\naccess without borrowing rights. The library building is fully\nstep-free, and a hearing loop is installed in the main hall.",
+  "chunks": [
+    {
+      "chunk_id": "p1c0",
+      "page": 1,
+      "is_table": false,
+      "text": "Northwind Community Library - Operations Handbook 2027 Chapter 1: Membership and Access The Northwind Community Library serves residents of the Northwind district and neighbouring villages. Membership is free for every resident aged five years or older. Children under twelve must be registered by a parent or guardian who accepts responsibility for borrowed items."
+    },
+    {
+      "chunk_id": "p1c1",
+      "page": 1,
+      "is_table": false,
+      "text": "Children under twelve must be registered by a parent or guardian who accepts responsibility for borrowed items. A membership card is issued at the front desk after staff check one proof of address. Replacement cards cost 2 dollars and are printed while the member waits."
+    },
+    {
+      "chunk_id": "p1c2",
+      "page": 1,
+      "is_table": false,
+      "text": "Replacement cards cost 2 dollars and are printed while the member waits. Members may update their address or phone number at the desk or through the library website. Visitor passes allow one day of reading-room access without borrowing rights. The library building is fully step-free, and a hearing loop is installed in the main hall."
+    },
+    {
+      "chunk_id": "p2c0",
+      "page": 2,
+      "is_table": true,
+      "text": "Chapter 2: Opening Hours and Services Opening hours change between the school term and summer break. Service | Term time | Summer break Reading room | 08:00-20:00 | 09:00-18:00 Front desk | 08:00-19:30 | 09:00-17:30 Computer lab | 09:00-19:00 | 09:00-17:00"
+    },
+    {
+      "chunk_id": "p2c1",
+      "page": 2,
+      "is_table": true,
+      "text": "Computer lab | 09:00-19:00 | 09:00-17:00 The library is closed on public holidays and on the first Monday of each month for staff training. The computer lab has 24 public computers, and each session lasts 60 minutes when others are waiting. Printing costs 10 cents per black-and-white page and 40 cents per colour page."
+    },
+    {
+      "chunk_id": "p2c2",
+      "page": 2,
+      "is_table": false,
+      "text": "Printing costs 10 cents per black-and-white page and 40 cents per colour page. Staff offer free digital-skills help every Tuesday and Thursday afternoon between 14:00 and 16:00."
+    },
+    {
+      "chunk_id": "p3c0",
+      "page": 3,
+      "is_table": false,
+      "text": "Chapter 3: Borrowing Rules Members may borrow up to 8 books at one time. The standard loan period is 21 days for books and 7 days for magazines. A loan may be renewed twice, provided no other member has reserved the item."
+    },
+    {
+      "chunk_id": "p3c1",
+      "page": 3,
+      "is_table": false,
+      "text": "A loan may be renewed twice, provided no other member has reserved the item. Reserved items are held at the front desk for 5 days after the member is notified. Overdue books attract a fine of 20 cents per day, capped at 10 dollars per item."
+    },
+    {
+      "chunk_id": "p3c2",
+      "page": 3,
+      "is_table": false,
+      "text": "Overdue books attract a fine of 20 cents per day, capped at 10 dollars per item. Members with fines above 15 dollars cannot borrow until the balance is cleared. Lost items are charged at replacement cost plus a 5 dollar processing fee. Reference books, newspapers, and local-history archives never leave the building."
+    },
+    {
+      "chunk_id": "p4c0",
+      "page": 4,
+      "is_table": false,
+      "text": "Chapter 4: Programmes and Rooms The library runs a story hour for children every Saturday at 10:30 in the main hall. Homework club meets on school days from 15:30 to 17:30 and is staffed by two trained volunteers."
+    },
+    {
+      "chunk_id": "p4c1",
+      "page": 4,
+      "is_table": false,
+      "text": "Homework club meets on school days from 15:30 to 17:30 and is staffed by two trained volunteers. The reading circle for adults meets on the last Thursday of each month and discusses one novel chosen by members. Community groups may book the meeting room, which seats 40 people, for 12 dollars per hour."
+    },
+    {
+      "chunk_id": "p4c2",
+      "page": 4,
+      "is_table": false,
+      "text": "Community groups may book the meeting room, which seats 40 people, for 12 dollars per hour. Registered charities pay half price for room hire. Bookings open 60 days ahead and are confirmed only after payment. The annual book fair is held in October and raised 4,250 dollars for new children's books in 2026."
+    },
+    {
+      "chunk_id": "p5c0",
+      "page": 5,
+      "is_table": true,
+      "text": "Chapter 5: Budget and Staffing The 2027 operating budget is 486,000 dollars. The district council provides 72 percent of funding, and the remainder comes from grants, room hire, and donations. Budget line | 2026 actual | 2027 plan Collections | 61,400 | 68,000 Staffing | 298,000 | 312,000 Building and utilities | 74,500 | 79,000"
+    },
+    {
+      "chunk_id": "p5c1",
+      "page": 5,
+      "is_table": true,
+      "text": "Building and utilities | 74,500 | 79,000 Programmes | 18,200 | 21,500 The library employs 9 full-time staff and 14 part-time staff. Volunteers contributed 2,300 hours in 2026, mainly in homework club and home delivery. Home delivery serves 86 housebound members and runs every Wednesday morning."
+    },
+    {
+      "chunk_id": "p6c0",
+      "page": 6,
+      "is_table": false,
+      "text": "Chapter 6: Safety, Conduct, and Maintenance Members must treat staff and other visitors with respect. The library may suspend borrowing rights after repeated disruptive behaviour. Food is allowed only in the cafe corner, and drinks must have lids."
+    },
+    {
+      "chunk_id": "p6c1",
+      "page": 6,
+      "is_table": false,
+      "text": "Food is allowed only in the cafe corner, and drinks must have lids. Fire drills are held every three months, and the assembly point is the car park beside the main entrance. The roof and heating system are inspected each September before winter."
+    },
+    {
+      "chunk_id": "p6c2",
+      "page": 6,
+      "is_table": false,
+      "text": "The roof and heating system are inspected each September before winter. Faults should be reported to the front desk, which logs them in the maintenance register within one working day. The handbook is reviewed each January by the library manager and two member representatives."
+    }
+  ],
+  "qa": [
+    {
+      "question": "How many books may a member borrow at one time?",
+      "refused": false,
+      "answer": "Members may borrow up to 8 books at one time. [p. 3] The standard loan period is 21 days for books and 7 days for magazines. [p. 3]",
+      "citations": [
+        3
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "p3c0",
+          "page": 3,
+          "score": 0.425,
+          "is_table": false,
+          "text": "Chapter 3: Borrowing Rules Members may borrow up to 8 books at one time. The standard loan period is 21 days for books and 7 days for magazines. A loan may be renewed twice, provided no other member has reserved the item.",
+          "units": [
+            "Chapter 3: Borrowing Rules",
+            "Members may borrow up to 8 books at one time.",
+            "The standard loan period is 21 days for books and 7 days for magazines.",
+            "A loan may be renewed twice, provided no other member has reserved the item."
+          ]
+        },
+        {
+          "chunk_id": "p3c2",
+          "page": 3,
+          "score": 0.1728,
+          "is_table": false,
+          "text": "Overdue books attract a fine of 20 cents per day, capped at 10 dollars per item. Members with fines above 15 dollars cannot borrow until the balance is cleared. Lost items are charged at replacement cost plus a 5 dollar processing fee. Reference books, newspapers, and local-history archives never leave the building.",
+          "units": [
+            "Overdue books attract a fine of 20 cents per day, capped at 10 dollars per item.",
+            "Members with fines above 15 dollars cannot borrow until the balance is cleared.",
+            "Lost items are charged at replacement cost plus a 5 dollar processing fee.",
+            "Reference books, newspapers, and local-history archives never leave the building."
+          ]
+        },
+        {
+          "chunk_id": "p3c1",
+          "page": 3,
+          "score": 0.1652,
+          "is_table": false,
+          "text": "A loan may be renewed twice, provided no other member has reserved the item. Reserved items are held at the front desk for 5 days after the member is notified. Overdue books attract a fine of 20 cents per day, capped at 10 dollars per item.",
+          "units": [
+            "A loan may be renewed twice, provided no other member has reserved the item.",
+            "Reserved items are held at the front desk for 5 days after the member is notified.",
+            "Overdue books attract a fine of 20 cents per day, capped at 10 dollars per item."
+          ]
+        }
+      ],
+      "coverage": 1.0,
+      "top_score": 0.425
+    },
+    {
+      "question": "What time does the reading room open in summer break?",
+      "refused": false,
+      "answer": "Reading room | 08:00-20:00 | 09:00-18:00 [p. 2] Service | Term time | Summer break [p. 2]",
+      "citations": [
+        2
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "p2c0",
+          "page": 2,
+          "score": 0.4046,
+          "is_table": true,
+          "text": "Chapter 2: Opening Hours and Services Opening hours change between the school term and summer break. Service | Term time | Summer break Reading room | 08:00-20:00 | 09:00-18:00 Front desk | 08:00-19:30 | 09:00-17:30 Computer lab | 09:00-19:00 | 09:00-17:00",
+          "units": [
+            "Chapter 2: Opening Hours and Services",
+            "Opening hours change between the school term and summer break.",
+            "Service | Term time | Summer break",
+            "Reading room | 08:00-20:00 | 09:00-18:00",
+            "Front desk | 08:00-19:30 | 09:00-17:30",
+            "Computer lab | 09:00-19:00 | 09:00-17:00"
+          ]
+        },
+        {
+          "chunk_id": "p4c2",
+          "page": 4,
+          "score": 0.1449,
+          "is_table": false,
+          "text": "Community groups may book the meeting room, which seats 40 people, for 12 dollars per hour. Registered charities pay half price for room hire. Bookings open 60 days ahead and are confirmed only after payment. The annual book fair is held in October and raised 4,250 dollars for new children's books in 2026.",
+          "units": [
+            "Community groups may book the meeting room, which seats 40 people, for 12 dollars per hour.",
+            "Registered charities pay half price for room hire.",
+            "Bookings open 60 days ahead and are confirmed only after payment.",
+            "The annual book fair is held in October and raised 4,250 dollars for new children's books in 2026."
+          ]
+        },
+        {
+          "chunk_id": "p5c1",
+          "page": 5,
+          "score": 0.1366,
+          "is_table": true,
+          "text": "Building and utilities | 74,500 | 79,000 Programmes | 18,200 | 21,500 The library employs 9 full-time staff and 14 part-time staff. Volunteers contributed 2,300 hours in 2026, mainly in homework club and home delivery. Home delivery serves 86 housebound members and runs every Wednesday morning.",
+          "units": [
+            "Building and utilities | 74,500 | 79,000",
+            "Programmes | 18,200 | 21,500",
+            "The library employs 9 full-time staff and 14 part-time staff.",
+            "Volunteers contributed 2,300 hours in 2026, mainly in homework club and home delivery.",
+            "Home delivery serves 86 housebound members and runs every Wednesday morning."
+          ]
+        }
+      ],
+      "coverage": 1.0,
+      "top_score": 0.4046
+    },
+    {
+      "question": "What share of funding comes from the district council?",
+      "refused": false,
+      "answer": "The district council provides 72 percent of funding, and the remainder comes from grants, room hire, and donations. [p. 5]",
+      "citations": [
+        5
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "p5c0",
+          "page": 5,
+          "score": 0.326,
+          "is_table": true,
+          "text": "Chapter 5: Budget and Staffing The 2027 operating budget is 486,000 dollars. The district council provides 72 percent of funding, and the remainder comes from grants, room hire, and donations. Budget line | 2026 actual | 2027 plan Collections | 61,400 | 68,000 Staffing | 298,000 | 312,000 Building and utilities | 74,500 | 79,000",
+          "units": [
+            "Chapter 5: Budget and Staffing",
+            "The 2027 operating budget is 486,000 dollars.",
+            "The district council provides 72 percent of funding, and the remainder comes from grants, room hire, and donations.",
+            "Budget line | 2026 actual | 2027 plan",
+            "Collections | 61,400 | 68,000",
+            "Staffing | 298,000 | 312,000",
+            "Building and utilities | 74,500 | 79,000"
+          ]
+        },
+        {
+          "chunk_id": "p1c0",
+          "page": 1,
+          "score": 0.0712,
+          "is_table": false,
+          "text": "Northwind Community Library - Operations Handbook 2027 Chapter 1: Membership and Access The Northwind Community Library serves residents of the Northwind district and neighbouring villages. Membership is free for every resident aged five years or older. Children under twelve must be registered by a parent or guardian who accepts responsibility for borrowed items.",
+          "units": [
+            "Northwind Community Library - Operations Handbook 2027",
+            "Chapter 1: Membership and Access",
+            "The Northwind Community Library serves residents of the Northwind district and neighbouring villages.",
+            "Membership is free for every resident aged five years or older.",
+            "Children under twelve must be registered by a parent or guardian who accepts responsibility for borrowed items."
+          ]
+        }
+      ],
+      "coverage": 0.7948,
+      "top_score": 0.326
+    },
+    {
+      "question": "What is the wifi password for visitors?",
+      "refused": true,
+      "answer": "The document does not contain enough information to answer this question.",
+      "citations": [],
+      "retrieved": [
+        {
+          "chunk_id": "p6c0",
+          "page": 6,
+          "score": 0.2093,
+          "is_table": false,
+          "text": "Chapter 6: Safety, Conduct, and Maintenance Members must treat staff and other visitors with respect. The library may suspend borrowing rights after repeated disruptive behaviour. Food is allowed only in the cafe corner, and drinks must have lids.",
+          "units": [
+            "Chapter 6: Safety, Conduct, and Maintenance",
+            "Members must treat staff and other visitors with respect.",
+            "The library may suspend borrowing rights after repeated disruptive behaviour.",
+            "Food is allowed only in the cafe corner, and drinks must have lids."
+          ]
+        }
+      ],
+      "coverage": 0.3333,
+      "top_score": 0.2093
+    }
+  ]
+}

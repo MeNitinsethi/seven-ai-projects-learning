@@ -1,0 +1,45 @@
+{
+  "pages": 6,
+  "chunks": 17,
+  "in_scope_questions": 20,
+  "out_of_scope_questions": 4,
+  "page_recall_at_3": 0.95,
+  "answer_hit_rate": 0.9,
+  "citation_correctness": 0.95,
+  "refusal_accuracy": 1.0,
+  "failures": [
+    {
+      "question": "Who can become a member and what does membership cost?",
+      "expected_page": 1,
+      "keyword": "free",
+      "retrieved_pages": [
+        1,
+        1,
+        1
+      ],
+      "refused": false,
+      "answer": "Replacement cards cost 2 dollars and are printed while the member waits. [p. 1] A membership card is issued at the front desk after staff check one proof of address. [p. 1]",
+      "citations": [
+        1
+      ],
+      "page_recall": true,
+      "answer_hit": false,
+      "citation_correct": true
+    },
+    {
+      "question": "Can I keep a novel longer if nobody else wants it?",
+      "expected_page": 3,
+      "keyword": "renewed",
+      "retrieved_pages": [
+        4
+      ],
+      "refused": true,
+      "answer": "The document does not contain enough information to answer this question.",
+      "citations": [],
+      "page_recall": false,
+      "answer_hit": false,
+      "citation_correct": false
+    }
+  ],
+  "note": "Original synthetic handbook; hand-labelled questions. Scores measure this extractor/retriever on clean born-digital text, not scanned or complex PDFs."
+}
