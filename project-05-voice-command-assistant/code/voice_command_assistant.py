@@ -247,9 +247,20 @@ def audio_features(samples: list[float], sample_rate: int) -> dict:
 def voice_activity_segments(
     samples: list[float], sample_rate: int
 ) -> list[tuple[float, float]]:
-    """Energy VAD: 20 ms frames, adaptive threshold from the noise
-    floor (20th percentile frame RMS), merge gaps up to 200 ms,
-    drop segments shorter than 60 ms. Returns (start_s, end_s)."""
+    """Energy VAD with hysteresis: 20 ms frames, noise floor from the
+    20th percentile frame RMS. A segment must be seeded by a frame
+    above the high threshold (1.9x floor), then extends while frames
+    stay above the low threshold (1.3x floor); gaps up to 200 ms are
+    merged and segments shorter than 60 ms dropped.
+
+    Why 1.9x and not the original 3.5x: stationary-noise frame RMS is
+    tight (silence peaks at ~1.2x its own floor in evaluation), while
+    a quiet burst (amplitude 0.035 over noise 0.010) sits at ~2.7x
+    floor. 3.5x put the threshold above quiet commands and missed
+    all of them; 1.9x seeds them with margin on both sides. The
+    peak-relative cap keeps a loud burst detectable when it fills
+    enough of the clip to drag the floor estimate up. Returns
+    (start_s, end_s) pairs."""
     frame = max(1, int(0.020 * sample_rate))
     rms_frames = []
     for i in range(0, len(samples) - frame + 1, frame):
@@ -259,8 +270,25 @@ def voice_activity_segments(
         return []
     ordered = sorted(rms_frames)
     noise_floor = ordered[int(0.20 * (len(ordered) - 1))]
-    threshold = max(0.020, noise_floor * 3.5)
-    active = [r > threshold for r in rms_frames]
+    peak_frame = ordered[-1]
+    high = max(0.004, noise_floor * 1.9)
+    if peak_frame >= 2.5 * noise_floor:
+        high = min(high, peak_frame * 0.65)
+    low = min(max(0.003, noise_floor * 1.3), high)
+
+    # Seed on high-threshold frames, extend over low-threshold frames.
+    active = [False] * len(rms_frames)
+    for idx, rms in enumerate(rms_frames):
+        if rms > high:
+            active[idx] = True
+            left = idx - 1
+            while left >= 0 and rms_frames[left] > low:
+                active[left] = True
+                left -= 1
+            right = idx + 1
+            while right < len(rms_frames) and rms_frames[right] > low:
+                active[right] = True
+                right += 1
 
     segments: list[list[int]] = []
     for idx, is_active in enumerate(active):

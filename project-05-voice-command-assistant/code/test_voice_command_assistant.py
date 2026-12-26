@@ -49,6 +49,32 @@ class AudioTest(unittest.TestCase):
         clip = synth_clip([], noise=0.005, seed=2)
         self.assertEqual(voice_activity_segments(clip, 8000), [])
 
+    def test_vad_quiet_burst_detected(self):
+        # Regression: amplitude 0.035 over noise 0.010 was missed by
+        # the original 3.5x-floor threshold (all 5 eval cases).
+        for seed in range(5):
+            clip = synth_clip([(0.4, 0.4, 660, 0.035)], noise=0.010, seed=seed)
+            segments = voice_activity_segments(clip, 8000)
+            self.assertEqual(len(segments), 1, f"seed {seed}")
+            self.assertAlmostEqual(segments[0][0], 0.4, delta=0.06)
+            self.assertAlmostEqual(segments[0][1], 0.8, delta=0.06)
+
+    def test_vad_even_quieter_burst_detected(self):
+        clip = synth_clip([(0.4, 0.4, 660, 0.02)], noise=0.010, seed=3)
+        self.assertEqual(len(voice_activity_segments(clip, 8000)), 1)
+        clip = synth_clip([(0.4, 0.4, 660, 0.012)], noise=0.003, seed=3)
+        self.assertEqual(len(voice_activity_segments(clip, 8000)), 1)
+
+    def test_vad_silence_no_false_positives_across_noise_levels(self):
+        # The lower seed threshold must not wake up on stationary
+        # noise at any level: threshold scales with the floor.
+        for noise in (0.003, 0.008, 0.02, 0.05):
+            for seed in range(3):
+                clip = synth_clip([], noise=noise, seed=seed)
+                self.assertEqual(
+                    voice_activity_segments(clip, 8000), [],
+                    f"noise {noise} seed {seed}")
+
     def test_features_of_tone(self):
         clip = synth_clip([(0.0, 0.6, 880, 0.5)], total_s=0.6, noise=0.0, seed=1)
         features = audio_features(clip, 8000)
@@ -76,8 +102,9 @@ class AudioTest(unittest.TestCase):
         self.assertEqual(metrics["tone_cases"], 40)
         self.assertGreaterEqual(metrics["tone_classification_accuracy"], 0.95)
         self.assertEqual(metrics["vad_false_positives_on_silence"], 0)
-        # Quiet bursts are the documented failure: detection < 1.
-        self.assertLess(metrics["vad_detection_rate"], 1.0)
+        # Quiet bursts were the documented failure; the hysteresis
+        # VAD now detects all 45 bursts on this synthetic set.
+        self.assertEqual(metrics["vad_detection_rate"], 1.0)
 
 
 class TranscriptTest(unittest.TestCase):
