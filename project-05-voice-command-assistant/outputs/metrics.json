@@ -3,35 +3,14 @@
   "audio": {
     "vad_burst_cases": 45,
     "vad_silence_cases": 10,
-    "vad_detection_rate": 0.8889,
+    "vad_detection_rate": 1.0,
     "vad_false_positives_on_silence": 0,
-    "vad_mean_iou": 0.9577,
+    "vad_mean_iou": 0.956,
     "tone_cases": 40,
     "tone_classification_accuracy": 1.0,
     "unknown_cases": 6,
     "unknown_rejection_rate": 1.0,
-    "failures": [
-      {
-        "kind": "vad_miss_quiet",
-        "label": "cancel"
-      },
-      {
-        "kind": "vad_miss_quiet",
-        "label": "cancel"
-      },
-      {
-        "kind": "vad_miss_quiet",
-        "label": "cancel"
-      },
-      {
-        "kind": "vad_miss_quiet",
-        "label": "cancel"
-      },
-      {
-        "kind": "vad_miss_quiet",
-        "label": "cancel"
-      }
-    ]
+    "failures": []
   },
   "transcripts": {
     "cases": 30,
