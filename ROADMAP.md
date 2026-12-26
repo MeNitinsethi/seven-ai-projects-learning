@@ -42,7 +42,7 @@ to generation — each project reuses a skill from an earlier one:
 | # | Project | Status |
 |---|---|---|
 | 1 | Writing Style Assistant | Built |
-| 2 | Inbox Action Summariser | Planned |
+| 2 | Inbox Action Summariser | Built |
 | 3 | PDF Question Answering with Citations | Planned |
 | 4 | Research Agent | Planned |
 | 5 | Voice Command Assistant | Planned |

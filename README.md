@@ -27,7 +27,7 @@ Rules for the whole series:
 | # | Project | What it teaches | Status |
 |---|---|---|---|
 | 1 | [Writing Style Assistant](project-01-writing-style-assistant/) | Style profiles from your own samples, explainable scoring, concrete edit suggestions, rule-based rewrite, held-out author identification | Built |
-| 2 | Inbox Action Summariser | Turning message threads into decisions, owners, and deadlines; extraction evaluation; privacy boundaries | Planned |
+| 2 | [Inbox Action Summariser](project-02-inbox-action-summariser/) | Turning message threads into decisions, owners, and deadlines; extraction evaluation; privacy boundaries | Built |
 | 3 | PDF Question Answering with Citations | PDF text extraction, chunking, retrieval, cited answers, refusal when the document does not say | Planned |
 | 4 | Research Agent | Planning, tool choice, source grading, step budgets, and a trace you can audit | Planned |
 | 5 | Voice Command Assistant | Speech in, intent routing, spoken replies, latency and failure handling | Planned |
@@ -52,6 +52,31 @@ training samples and four held-out texts each:
   **4/4** — but only by +1.4 to +7.6 points where the gap was structural.
   Surface rules cannot fix sentence architecture; the project README
   shows the weak rewrites instead of hiding them.
+
+## Project 2 results (measured, not claimed)
+
+26 invented, deliberately legible emails with hand labels; reference
+date fixed at 2026-12-28. No real inbox was accessed.
+
+- Category accuracy **0.9615** (25/26), priority accuracy **1.0000**
+  (26/26, after tuning deadline weights on this same set — a ceiling,
+  not a promise).
+- Action extraction precision **0.8095**, recall **0.9444**: explicit
+  requests are caught, other people's commitments become false
+  positives, and the one implicit request (“it would be great if
+  someone could…”) is missed entirely.
+- Deadline accuracy **14/14** on dated actions; summary key-sentence
+  hit rate **25/26**. Summaries are extractive, with source sentences
+  returned, so they cannot hallucinate — they can only select badly,
+  and once they did.
+
+## Run Project 2
+
+```bash
+cd project-02-inbox-action-summariser
+python3 code/inbox_action_summariser.py
+python3 -m unittest discover -s code -v
+```
 
 ## Run Project 1
 
