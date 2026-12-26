@@ -1,0 +1,274 @@
+{
+  "digest_text": "Daily inbox digest \u2014 2026-12-28\n8 emails, 1 duplicate(s) removed\n\n## URGENT (1)\n- [urgent/security] Security alert: suspicious login \u2014 We detected a suspicious login attempt on your account. Please reset your password today.\n  * You: Reset your password today, due 2026-12-28\n\n## ACTION (4)\n- [high/finance] Invoice 1042 payment due \u2014 Invoice 1042 for cloud hosting is ready. Please pay the amount due by tomorrow.\n  * You: Pay the amount due by tomorrow, due 2026-12-29\n- [normal/meeting] Meeting invite: planning session \u2014 You are invited to a planning meeting on Tuesday. Please confirm your attendance.\n  * You: Confirm your attendance\n  * Reply needed\n- [normal/project] Project launch checklist \u2014 The launch checklist is nearly complete. Priya to send the launch report by Friday.\n  * Priya: Priya to send the launch report by Friday, due 2027-01-01\n- [high/meeting] Re: Meeting invite: planning session \u2014 Thanks, the planning meeting time works. Please share the agenda before Tuesday.\n  * You: Share the agenda before Tuesday, due 2026-12-29\n\n## FYI (2)\n- [low/hr] HR policy update \u2014 The leave policy has been updated for all employee groups. No action needed.\n- [low/newsletter] Weekly digest: data stories \u2014 This week in data: three community news stories and a webinar. Read more on the site.",
+  "digest": {
+    "reference_date": "2026-12-28",
+    "total": 8,
+    "duplicates_removed": 1,
+    "threads": {
+      "security alert suspicious login": [
+        "e01"
+      ],
+      "invoice 1042 payment due": [
+        "e02",
+        "e02-duplicate"
+      ],
+      "meeting invite planning session": [
+        "e03",
+        "e03-reply"
+      ],
+      "hr policy update": [
+        "e04"
+      ],
+      "project launch checklist": [
+        "e05"
+      ],
+      "weekly digest data stories": [
+        "e06"
+      ]
+    },
+    "urgent": [
+      {
+        "message_id": "e01",
+        "sender": "Security Team <security@northwind.example>",
+        "subject": "Security alert: suspicious login",
+        "category": "security",
+        "category_scores": {
+          "security": 50
+        },
+        "priority": "urgent",
+        "priority_reasons": [
+          "urgency language",
+          "deadline today or past",
+          "security category",
+          "action owned by you"
+        ],
+        "summary": "We detected a suspicious login attempt on your account. Please reset your password today.",
+        "summary_sources": [
+          "We detected a suspicious login attempt on your account.",
+          "Please reset your password today."
+        ],
+        "action_items": [
+          {
+            "text": "Reset your password today",
+            "owner": "You",
+            "deadline": "2026-12-28",
+            "source_sentence": "Please reset your password today.",
+            "confidence": 0.9
+          }
+        ],
+        "reply_needed": false,
+        "thread_key": "security alert suspicious login",
+        "duplicate_of": null
+      }
+    ],
+    "action": [
+      {
+        "message_id": "e02",
+        "sender": "Billing <billing@cloudhost.example>",
+        "subject": "Invoice 1042 payment due",
+        "category": "finance",
+        "category_scores": {
+          "finance": 41
+        },
+        "priority": "high",
+        "priority_reasons": [
+          "deadline tomorrow",
+          "action owned by you"
+        ],
+        "summary": "Invoice 1042 for cloud hosting is ready. Please pay the amount due by tomorrow.",
+        "summary_sources": [
+          "Invoice 1042 for cloud hosting is ready.",
+          "Please pay the amount due by tomorrow."
+        ],
+        "action_items": [
+          {
+            "text": "Pay the amount due by tomorrow",
+            "owner": "You",
+            "deadline": "2026-12-29",
+            "source_sentence": "Please pay the amount due by tomorrow.",
+            "confidence": 0.9
+          }
+        ],
+        "reply_needed": false,
+        "thread_key": "invoice 1042 payment due",
+        "duplicate_of": null
+      },
+      {
+        "message_id": "e03",
+        "sender": "Maya Chen <maya@northwind.example>",
+        "subject": "Meeting invite: planning session",
+        "category": "meeting",
+        "category_scores": {
+          "meeting": 19,
+          "project": 4
+        },
+        "priority": "normal",
+        "priority_reasons": [
+          "action owned by you"
+        ],
+        "summary": "You are invited to a planning meeting on Tuesday. Please confirm your attendance.",
+        "summary_sources": [
+          "You are invited to a planning meeting on Tuesday.",
+          "Please confirm your attendance."
+        ],
+        "action_items": [
+          {
+            "text": "Confirm your attendance",
+            "owner": "You",
+            "deadline": null,
+            "source_sentence": "Please confirm your attendance.",
+            "confidence": 0.9
+          }
+        ],
+        "reply_needed": true,
+        "thread_key": "meeting invite planning session",
+        "duplicate_of": null
+      },
+      {
+        "message_id": "e05",
+        "sender": "Arjun Mehta <arjun@northwind.example>",
+        "subject": "Project launch checklist",
+        "category": "project",
+        "category_scores": {
+          "project": 33
+        },
+        "priority": "normal",
+        "priority_reasons": [
+          "no urgency signal"
+        ],
+        "summary": "The launch checklist is nearly complete. Priya to send the launch report by Friday.",
+        "summary_sources": [
+          "The launch checklist is nearly complete.",
+          "Priya to send the launch report by Friday."
+        ],
+        "action_items": [
+          {
+            "text": "Priya to send the launch report by Friday",
+            "owner": "Priya",
+            "deadline": "2027-01-01",
+            "source_sentence": "Priya to send the launch report by Friday.",
+            "confidence": 0.85
+          }
+        ],
+        "reply_needed": false,
+        "thread_key": "project launch checklist",
+        "duplicate_of": null
+      },
+      {
+        "message_id": "e03-reply",
+        "sender": "Maya Chen <maya@northwind.example>",
+        "subject": "Re: Meeting invite: planning session",
+        "category": "meeting",
+        "category_scores": {
+          "meeting": 19
+        },
+        "priority": "high",
+        "priority_reasons": [
+          "deadline tomorrow",
+          "action owned by you"
+        ],
+        "summary": "Thanks, the planning meeting time works. Please share the agenda before Tuesday.",
+        "summary_sources": [
+          "Thanks, the planning meeting time works.",
+          "Please share the agenda before Tuesday."
+        ],
+        "action_items": [
+          {
+            "text": "Share the agenda before Tuesday",
+            "owner": "You",
+            "deadline": "2026-12-29",
+            "source_sentence": "Please share the agenda before Tuesday.",
+            "confidence": 0.9
+          }
+        ],
+        "reply_needed": false,
+        "thread_key": "meeting invite planning session",
+        "duplicate_of": null
+      }
+    ],
+    "fyi": [
+      {
+        "message_id": "e04",
+        "sender": "People Team <hr@northwind.example>",
+        "subject": "HR policy update",
+        "category": "hr",
+        "category_scores": {
+          "hr": 26
+        },
+        "priority": "low",
+        "priority_reasons": [
+          "informational"
+        ],
+        "summary": "The leave policy has been updated for all employee groups. No action needed.",
+        "summary_sources": [
+          "The leave policy has been updated for all employee groups.",
+          "No action needed."
+        ],
+        "action_items": [],
+        "reply_needed": false,
+        "thread_key": "hr policy update",
+        "duplicate_of": null
+      },
+      {
+        "message_id": "e06",
+        "sender": "Community <newsletter@datacraft.example>",
+        "subject": "Weekly digest: data stories",
+        "category": "newsletter",
+        "category_scores": {
+          "newsletter": 38
+        },
+        "priority": "low",
+        "priority_reasons": [
+          "informational"
+        ],
+        "summary": "This week in data: three community news stories and a webinar. Read more on the site.",
+        "summary_sources": [
+          "This week in data: three community news stories and a webinar.",
+          "Read more on the site."
+        ],
+        "action_items": [],
+        "reply_needed": false,
+        "thread_key": "weekly digest data stories",
+        "duplicate_of": null
+      }
+    ]
+  },
+  "parsed_text_example": {
+    "message_id": "",
+    "sender": "Maya Chen <maya@northwind.example>",
+    "subject": "Project launch checklist",
+    "category": "project",
+    "category_scores": {
+      "project": 30
+    },
+    "priority": "urgent",
+    "priority_reasons": [
+      "deadline today or past",
+      "action owned by you"
+    ],
+    "summary": "Priya to send the launch report by Friday. Please confirm the release time today.",
+    "summary_sources": [
+      "Priya to send the launch report by Friday.",
+      "Please confirm the release time today."
+    ],
+    "action_items": [
+      {
+        "text": "Priya to send the launch report by Friday",
+        "owner": "Priya",
+        "deadline": "2027-01-01",
+        "source_sentence": "Priya to send the launch report by Friday.",
+        "confidence": 0.85
+      },
+      {
+        "text": "Confirm the release time today",
+        "owner": "You",
+        "deadline": "2026-12-28",
+        "source_sentence": "Please confirm the release time today.",
+        "confidence": 0.9
+      }
+    ],
+    "reply_needed": true,
+    "thread_key": "project launch checklist",
+    "duplicate_of": null
+  }
+}

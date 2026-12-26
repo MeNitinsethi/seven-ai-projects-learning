@@ -1,0 +1,37 @@
+{
+  "reference_date": "2026-12-28",
+  "emails": 26,
+  "category_accuracy": 0.9615,
+  "priority_accuracy": 1.0,
+  "action_precision": 0.8095,
+  "action_recall": 0.9444,
+  "action_f1": 0.8718,
+  "deadline_accuracy": 1.0,
+  "deadline_cases": 14,
+  "summary_key_sentence_hit_rate": 0.9615,
+  "failures": [
+    {
+      "id": "e20",
+      "field": "category",
+      "expected": "general",
+      "got": "meeting"
+    },
+    {
+      "id": "e20",
+      "field": "summary",
+      "expected_contains": "helpful workshop notes",
+      "got": "The examples were clear and practical. I appreciated the discussion."
+    },
+    {
+      "id": "e25",
+      "field": "action",
+      "expected": [
+        "look",
+        "Unassigned",
+        null
+      ],
+      "got": []
+    }
+  ],
+  "note": "Synthetic, deliberately legible emails. Scores measure these rules on this set, not a real inbox."
+}
