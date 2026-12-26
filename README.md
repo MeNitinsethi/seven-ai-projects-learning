@@ -29,7 +29,7 @@ Rules for the whole series:
 | 1 | [Writing Style Assistant](project-01-writing-style-assistant/) | Style profiles from your own samples, explainable scoring, concrete edit suggestions, rule-based rewrite, held-out author identification | Built |
 | 2 | [Inbox Action Summariser](project-02-inbox-action-summariser/) | Turning message threads into decisions, owners, and deadlines; extraction evaluation; privacy boundaries | Built |
 | 3 | [PDF Question Answering with Citations](project-03-pdf-qa-citations/) | PDF text extraction, chunking, retrieval, cited answers, refusal when the document does not say | Built |
-| 4 | Research Agent | Planning, tool choice, source grading, step budgets, and a trace you can audit | Planned |
+| 4 | [Research Agent](project-04-research-agent/) | Planning, tool choice, source grading, step budgets, and a trace you can audit | Built |
 | 5 | Voice Command Assistant | Speech in, intent routing, spoken replies, latency and failure handling | Planned |
 | 6 | Gesture Classifier | Collecting your own labelled examples, training a small classifier, confusion-matrix honesty | Planned |
 | 7 | Zero-Code App Builder | Generating a working app from a plain-language spec, then testing what was generated | Planned |
@@ -84,6 +84,30 @@ PDF writer, with 20 hand-labelled questions and 4 out-of-scope lures:
   compound membership question gets the replacement-card price instead
   of “membership is free”. Scanned PDFs extract as empty pages; there
   is no OCR, and the README states the parser limits plainly.
+
+## Project 4 results (measured, not claimed)
+
+A local synthetic corpus of 18 invented sources with deliberate
+disagreements — explicitly **not web research** — with 8 labelled
+research tasks and 18 labelled claims:
+
+- Sub-question coverage **1.0000**, source recall **0.9048**,
+  conflict detection precision **0.8000** / recall **1.0000**,
+  citation correctness **1.0000**, claim verdict accuracy
+  **1.0000** after threshold tuning on the same claims (a ceiling).
+- The failures are the lesson: "residents strongly oppose" first
+  graded *supported* on topical word overlap alone; one conflict
+  false positive flags different quantities in the same unit; and
+  the board minutes that resolve the capacity conflict never reach
+  the top-3 evidence, so the report flags 2.4 vs 3.1 MW unresolved.
+
+## Run Project 4
+
+```bash
+cd project-04-research-agent
+python3 code/research_agent.py
+python3 -m unittest discover -s code -v
+```
 
 ## Run Project 3
 
